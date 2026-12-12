@@ -1,0 +1,233 @@
+'use strict';
+const $=id=>document.getElementById(id), {org,rows,news=[],schools}=JSON.parse($('catalog').textContent);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=(id,cls='')=>'<svg class="ic '+cls+'" aria-hidden="true"><use href="#'+id+'"/></svg>';
+const ext=(href,label,cls='link')=>'<a class="'+cls+'" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+label+'</a>';
+const formatTH=s=>{if(!s)return 'ไม่ระบุ';const [y,m,d]=s.split('-').map(Number);return d+' '+['','ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'][m]+' '+(y+543)};
+const thaiClock=()=>new Date(Date.now()+25200000).toISOString().slice(0,16);
+let now=thaiClock();
+function period(g){
+ if(g.kind)return {state:({rolling:'เปิดรับ',recheck:'รอตรวจสอบ',source_only:'แหล่งติดตาม'})[g.kind],days:Infinity,start:'',end:g.reference||'',kind:g.kind};
+ const idx=g.rounds.findIndex(([,end,t])=>t?now<end+'T'+t:now.slice(0,10)<=end);
+ const [start,end,time]=g.rounds.at(idx);
+ const state=idx<0?'ปิดรับแล้ว':start&&start>now.slice(0,10)?'เร็ว ๆ นี้':'เปิดรับ';
+ return {start,end,time,state,days:(Date.parse(end)-Date.parse(now.slice(0,10)))/86400000}
+}
+const yearLabel=g=>g.year?' · ปี '+g.year:'';
+const isUni=g=>schools.includes(g.org);
+const isSource=g=>['recheck','source_only'].includes(g.kind);
+const levels={'ต':'ปริญญาตรี','ท':'ปริญญาโท','อ':'ปริญญาเอก','บ':'อาจารย์และบุคลากร'};
+const dept=g=>[g.unit,g.sponsor,g.campus,g.fields?.join(' '),org[g.org][3],...(g.study||[]).map(y=>'ปี'+y),...[...(g.level||'')].map(c=>levels[c]),({'ku':'มก เกษตร KU','psu':'มอ ม.สงขลานครินทร์ PSU','ssru':'สวนสุนันทา','kmitl':'KMITL ลาดกระบัง','kmutt':'บางมด มจธ','swu':'มศว SWU','tu':'มธ ธรรมศาสตร์','mu':'มมหิดล','cu':'จุฬาลงกรณ์ จุฬา'})[g.org]].filter(Boolean).join('|');
+const sector=g=>g.sector||org[g.org][2];
+const amount=g=>g.cap?g.cap.toLocaleString('en-US')+' บาท':g.capText||'ไม่ระบุ';
+const norm=t=>String(t).normalize('NFC').toLowerCase().replace(/[\s.\-–_(),/​]/g,'');
+const aliases=new Map([['มอ','psu'],['มธ','tu'],['มก','ku']]);
+const textIndex=new Map(rows.map(g=>[g.id,norm([g.name,...org[g.org].slice(0,4),g.org,g.type,g.type==='ธุรกิจ'?'ธุรกิจ SME เอสเอ็มอี startup สตาร์ทอัพ':'',g.who.join(' '),g.forWhom,g.nat,g.year||"",g.year?g.year-543:"",dept(g),g.purpose,g.eligibility,g.note,g.keywords,g.aid,sector(g)].join('|'))]));
+const uniq=list=>[...new Set(list)];
+const choices=list=>uniq(list).filter(Boolean).map(x=>[String(x),String(x)]);
+const alpha=(a,b)=>a.localeCompare(b,'th');
+const orgOptions=Object.keys(org).sort((a,b)=>alpha(org[a][0],org[b][0])).map(k=>[k,org[k][0]]);
+const keys={
+ who:['ผู้สมัคร','people',choices(rows.flatMap(g=>g.who))],
+ type:['ประเภททุน','grid',choices(rows.map(g=>g.type))],
+ sector:['แหล่งทุน','bank',choices(rows.map(sector))],
+ amount:['วงเงิน','coin',[['small','ไม่เกิน 50,000 บาท'],['mid','50,001–500,000 บาท'],['large','500,001–1,000,000 บาท'],['xl','มากกว่า 1,000,000 บาท'],['fees','ค่าเรียน / ค่าหน่วยกิต'],['na','ไม่ระบุวงเงินรายคน']]],
+ org:['หน่วยงาน','',orgOptions],
+ school:['มหาวิทยาลัย','graduate',orgOptions.filter(([id])=>schools.includes(id))],
+ field:['คณะ / สาขา','',choices(rows.flatMap(g=>g.fields||[]).sort(alpha))],
+ campus:['วิทยาเขต','',choices(rows.map(g=>g.campus).filter(Boolean).sort(alpha))],
+ level:['ระดับการศึกษา','',Object.entries(levels)],
+ study:['ชั้นปี','',[1,2,3,4,5,6,7,8].map(n=>[String(n),'ปี '+n])],
+ nat:['สัญชาติ / การถือหุ้น','',[['thai','บุคคลสัญชาติไทย'],['foreign','เปิดรับชาวต่างชาติ'],['shares','หุ้นไทยอย่างน้อย 51%'],['company','นิติบุคคลจดไทย'],['na','ไม่ระบุ']]],
+ year:['ปีทุน (พ.ศ.)','',choices(rows.map(g=>g.year).sort((a,b)=>b-a))],
+ deadline:['วันปิดรับ','',[['7','ภายใน 7 วัน'],['15','ภายใน 15 วัน'],['30','ภายใน 30 วัน'],['90','ภายใน 90 วัน']]],
+ status:['สถานะ','',choices(['เปิดรับ','เร็ว ๆ นี้','ปิดรับแล้ว'])]
+};
+let mode='all';
+let filters={status:'เปิดรับ'},savedOnly=false,page=1,storeOK=true,saves=new Set(),timer;
+try{saves=new Set(JSON.parse(localStorage.getItem('hatun:v1')||'[]').filter(id=>rows.some(g=>g.id===id)))}catch{storeOK=false}
+const primary=['who','type','sector','amount'], secondary=['nat','org','year','deadline','status','school','field','level','study','campus'], university=['school','field','level','study'], perPage=10;
+const extraKeys=()=>secondary.filter(k=>!(mode==='uni'&&(university.includes(k)||k==='org'))&&!(mode==='sources'&&['deadline','status'].includes(k)));
+
+function combo(k,full=false){
+ const [label,icon,opts]=keys[k],value=filters[k]||'',current=opts.find(x=>x[0]===value)?.[1]||(full?'ทั้งหมด':label);
+ return '<div class="combo '+(value?'active':'')+'">'+(icon?ic(icon):'')+'<span>'+esc(current)+'</span>'+ic('down','chev')+'<select data-key="'+k+'" aria-label="'+label+'"><option value="">'+(full?'ทั้งหมด':label+'ทั้งหมด')+'</option>'+opts.map(([key,name])=>'<option value="'+esc(key)+'" '+(key===value?'selected':'')+'>'+esc(name)+'</option>').join('')+'</select></div>'
+}
+function showControls(){
+ const sources=mode==='sources';
+ const catalogText={
+ all:['ค้นหาทุน<span>ในไทย</span>','รวมทุนการศึกษา ทุนวิจัย และทุนธุรกิจ จากภาครัฐและเอกชน'],
+ uni:['ทุน<span>มหาวิทยาลัย</span>','ค้นหาทุนจากมหาวิทยาลัย คณะ และภาควิชาทั่วไทย'],
+ sources:['ติดตาม<span>ประกาศ</span>','รวมข่าวที่รอตรวจสอบและแหล่งทุนที่ยังไม่ยืนยันรอบรับสมัคร'],
+ saved:['ทุนที่<span>บันทึก</span>','รายการที่คุณเก็บไว้ในเบราว์เซอร์นี้ รวมรอบที่ปิดรับแล้ว']
+ }[savedOnly?'saved':mode];
+ $('headline').innerHTML=catalogText[0];$('intro').textContent=catalogText[1];
+ $('q').placeholder=mode==='uni'?'ค้นหามหาวิทยาลัย คณะ หรือสาขา':sources?'ค้นหาแหล่งทุนหรือประกาศ':'ค้นหาชื่อทุน หน่วยงาน หรือสาขาวิชา';
+ $('academics').hidden=mode!=='uni';
+ $('academics').innerHTML=mode==='uni'?university.map(k=>combo(k)).join(''):'';
+ $('available').parentElement.hidden=sources;
+ $('dateHead').textContent=sources?'สถานะ':savedOnly?'กำหนด / สถานะ':'ปิดรับสมัคร';
+ $('order').parentElement.hidden=sources;
+ const more=extraKeys().filter(k=>filters[k]&&!(k==='status'&&filters.status==='เปิดรับ')).length;
+ $('filters').innerHTML=primary.map(k=>combo(k)).join('')+'<button class="control '+(more?'active':'')+'" data-do="more">'+ic('filter')+'ตัวกรองเพิ่มเติม'+(more?' ('+more+')':'')+'</button>';
+ $('available').checked=filters.status==='เปิดรับ';
+ const active=Object.keys(filters).filter(k=>filters[k]&&!(k==='status'&&filters[k]==='เปิดรับ'));
+ $('chips').innerHTML=active.map(k=>'<button class="chip" data-remove="'+k+'">'+esc(keys[k][2].find(x=>x[0]===filters[k])?.[1])+ic('close')+'</button>').join('')+(active.length?'<button class="link" data-do="reset">ล้างตัวกรอง</button>':'');
+ $('saved').setAttribute('aria-pressed',savedOnly);
+ document.querySelectorAll('[data-mode]').forEach(e=>{e.classList.toggle('current',!savedOnly&&mode===e.dataset.mode);if(!savedOnly&&mode===e.dataset.mode)e.setAttribute('aria-current','page');else e.removeAttribute('aria-current')})
+}
+function matching(ignoreStatus=false, scope=mode){
+ const q=$('q').value.trim().split(/\s+/).map(norm).filter(Boolean),f=filters;
+ const hits=rows.filter(g=>{
+  if(savedOnly&&!saves.has(g.id))return false;
+  if(!savedOnly&&(scope==='sources'?!isSource(g):isSource(g)||scope==='uni'&&!isUni(g)))return false;
+  if(f.school&&g.org!==f.school||f.campus&&g.campus!==f.campus||f.field&&!g.fields?.includes(f.field)||f.level&&!g.level?.includes(f.level))return false;
+  if(f.study&&!g.allYears&&!g.study?.includes(+f.study))return false;
+  if(!q.every(x=>{const exact=aliases.get(x);return exact?g.org===exact:textIndex.get(g.id).includes(x)}))return false;
+  if(f.who&&!g.who.includes(f.who)||f.type&&g.type!==f.type||f.org&&g.org!==f.org||f.sector&&sector(g)!==f.sector||f.year&&String(g.year)!==f.year)return false;
+  if(f.amount==='fees'?!/ค่าเรียน|ค่าเล่าเรียน|ค่าหน่วยกิต|ค่าลงทะเบียน|100%/.test(g.capText+' '+g.aid):f.amount&&(g.cap==null?'na':g.cap<=50000?'small':g.cap<=500000?'mid':g.cap<=1000000?'large':'xl')!==f.amount)return false;
+  if(f.nat&&!({thai:g.nat==='สัญชาติไทย'||g.nat.startsWith('บุคคลไทย')||['ทุกสัญชาติ','ไทยและต่างชาติแยกแบบฟอร์ม','สัญชาติในเอเชีย รวมไทย'].includes(g.nat),foreign:['ทุกสัญชาติ','ชาวต่างชาติ','ไทยและต่างชาติแยกแบบฟอร์ม','สัญชาติในเอเชีย รวมไทย'].includes(g.nat),shares:g.nat.includes('หุ้นไทย'),company:g.nat==='นิติบุคคลจดไทย'||g.id==='ted-market-70'||g.id==='ted-youth-27-1-psru',na:g.nat==='ไม่ระบุ'})[f.nat])return false;
+  const p=period(g);
+  return (ignoreStatus||!f.status||f.status===p.state)&&(!f.deadline||p.state==='เปิดรับ'&&p.days<=Number(f.deadline))
+ });
+ const byDate=(a,b)=>{const pa=period(a),pb=period(b),order={'เปิดรับ':0,'เร็ว ๆ นี้':1,'ปิดรับแล้ว':2,'รอตรวจสอบ':3,'แหล่งติดตาม':4};return order[pa.state]-order[pb.state]||Number(pa.kind==='rolling')-Number(pb.kind==='rolling')||(pa.state==='ปิดรับแล้ว'?-1:1)*(pa.end+(pa.time||'23:59')).localeCompare(pb.end+(pb.time||'23:59'))};
+ const sort=$('order').value;
+ return hits.sort((a,b)=>{
+  if(sort==='name')return a.name.localeCompare(b.name,'th');
+  if(sort==='recent')return (period(b).start||'').localeCompare(period(a).start||'')||byDate(a,b);
+  if(sort==='largest'||sort==='smallest')return Number(!a.cap)-Number(!b.cap)||(sort==='largest'?b.cap-a.cap:a.cap-b.cap)||byDate(a,b);
+  return byDate(a,b)
+ })
+}
+function badge(k){return '<span class="badge" aria-hidden="true" data-org="'+k+'" style="color:'+org[k][4]+'">'+esc(org[k][3])+'</span>'}
+function tag(g){return '<span class="tag" data-type="'+esc(g.type)+'">'+esc(g.type)+'</span>'}
+function due(p){return p.kind==='rolling'?'รับตลอดปี':p.kind==='recheck'?'รอตรวจสอบ':p.kind==='source_only'?'แหล่งติดตาม':formatTH(p.end)}
+function deadline(p){
+ if(p.kind)return '<small class="stateHint">'+({rolling:'ตามเงื่อนไขหลักสูตร',recheck:'ตรวจประกาศก่อนยื่น',source_only:'ยังไม่ยืนยันรอบ'})[p.kind]+'</small>';
+ if(p.state!=='เปิดรับ')return '<small class="closed">'+(p.state==='เร็ว ๆ นี้'?'เปิด '+formatTH(p.start):'ปิดรับแล้ว')+'</small>';
+ const rem=p.days===0?'ปิดวันนี้':p.days===1?'ปิดพรุ่งนี้':'เหลือ '+p.days+' วัน';
+ return '<small class="'+(p.days<=7?'urgent':'')+'">'+(p.days<=7?ic('clock'):'')+rem+(p.time?' · '+p.time:'')+'</small>'
+}
+function saveButton(g,detail=false){const hit=saves.has(g.id),txt=hit?'ยกเลิกบันทึก':'บันทึกทุน';return '<button class="'+(detail?'control saveDetail':'save')+'" data-save="'+g.id+'" aria-pressed="'+hit+'" aria-label="'+txt+' '+esc(g.name)+'" title="'+txt+'">'+ic('book')+(detail?hit?'บันทึกแล้ว':'บันทึกทุน':'')+'</button>'}
+function row(g){const p=period(g);return '<tr data-id="'+g.id+'" class="'+(p.kind||'')+'"><td><div class="grant">'+badge(g.org)+'<div><button class="title" data-detail="'+g.id+'">'+esc(g.name)+'</button><div class="meta">'+ext(g.link,esc(org[g.org][0])+ic('link'),'agency')+' · '+esc(sector(g))+yearLabel(g)+(g.amendment?' · <b class="urgent">ขยายเวลา</b>':'')+'</div></div></div></td><td>'+tag(g)+'</td><td>'+esc(g.forWhom)+'<small>'+esc(g.nat==='ไม่ระบุ'?'ไม่ระบุสัญชาติ':g.nat)+'</small></td><td><span class="amt">'+esc(amount(g))+'</span><small>'+esc(g.aid)+'</small></td><td>'+due(p)+deadline(p)+'</td><td>'+saveButton(g)+'</td></tr>'}
+function render(){
+ const hits=matching(),n=hits.length,limit=Math.ceil(n/perPage);
+ page=Math.min(page,limit||1);
+ const begin=(page-1)*perPage;
+ $('count').textContent=saves.size;
+ $('orderLabel').textContent=$('order').selectedOptions[0].text;
+ $('result').innerHTML=(savedOnly?'บันทึกไว้':mode==='sources'?'แหล่งประกาศ':'พบ')+' <strong>'+n+'</strong> รายการ';
+ $('body').innerHTML=hits.slice(begin,begin+perPage).map(row).join('');
+ $('empty').hidden=n>0;
+ const noSaves=savedOnly&&!saves.size;
+ $('empty').innerHTML=!n?'<h3>'+(noSaves?'ยังไม่มีทุนที่บันทึก':'ไม่พบทุนที่ตรงกับเงื่อนไข')+'</h3><p>'+(noSaves?'กดรูปที่คั่นหนังสือข้างทุนที่สนใจเพื่อเก็บไว้ดูในอุปกรณ์นี้':'ลองเปลี่ยนคำค้นหาหรือลดตัวกรอง')+'</p><button class="primary" data-do="'+(noSaves?'home':'clear')+'">'+(noSaves?'ค้นหาทุน':'ดูทุนทั้งหมด')+'</button>':'';
+ let related=[];
+ const query=$('q').value.trim();
+ if(!savedOnly&&mode!=='sources'&&(query||!n||filters.school||filters.org||filters.field)){
+   if(filters.status==='เปิดรับ'){const hidden=matching(true).length-n;if(hidden>0)related.push('<button class="link" data-do="history">ดูรอบอื่นอีก '+hidden+' รายการ</button>')}
+   const extra=matching(true,'sources').length;
+   if(extra)related.push('<button class="link" data-do="follow">ดูประกาศที่เกี่ยวข้อง '+extra+' รายการ</button>')
+ }
+ $('related').innerHTML=related.join('');$('related').hidden=!related.length;
+ $('range').textContent=n?'แสดง '+(begin+1)+'–'+Math.min(n,begin+perPage)+' จาก '+n+' รายการ':'';
+ $('pages').innerHTML=limit>1?Array.from({length:limit},(_,i)=>'<button data-page="'+(i+1)+'" aria-label="หน้า '+(i+1)+'" '+(page===i+1?'class="here" aria-current="page"':'')+'>'+(i+1)+'</button>').join(''):''
+}
+function refresh(){page=1;showControls();render()}
+function focusResults(){document.querySelector('.summary').scrollIntoView({block:'start'})}
+function reset(showAll=false){filters=showAll||mode==='sources'||savedOnly?{}:{status:'เปิดรับ'};$('q').value='';$('order').value='soon';refresh()}
+function modal(title,body){$('dialogTitle').textContent=title;$('content').innerHTML=body;if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0}
+function selectView(view,keep=false){
+ savedOnly=view==='saved';mode=savedOnly?'all':view;
+ if(keep){delete filters.status;delete filters.deadline;$('order').value='soon';refresh()}else reset();
+ window.scrollTo(0,0)
+}
+function details(g){
+ const p=period(g);
+ const field=(t,v)=>'<dt>'+t+'</dt><dd>'+v+'</dd>';
+ const others=rows.filter(x=>x.id!==g.id&&x.group&&x.group===g.group);
+ const dates=g.rounds.map(([start,end,t])=>(start?formatTH(start)+' – ':'ถึง ')+formatTH(end)+(t?' ปิด '+t+' น.':'')).join('<br>');
+ const html='<div class="grant">'+badge(g.org)+'<div>'+esc(org[g.org][1])+(g.unit?'<small>'+esc(g.unit)+'</small>':'')+'<small>'+esc(sector(g))+yearLabel(g)+' · '+esc(g.type)+'</small></div></div>'+
+ (isSource(g)?'<p class="caution">'+(g.reason?esc(g.reason)+' · ':'')+'ยังไม่ยืนยันการเปิดรับ กรุณาตรวจสอบกับหน่วยงาน</p>':'')+
+ '<dl>'+field('วงเงินสูงสุด / สิทธิ์',esc(amount(g))+'<small>'+esc(g.aid)+'</small>')+field('ผู้สมัคร',esc(g.forWhom))+field('สัญชาติ / หุ้น',esc(g.nat))+(g.sponsor?field('ผู้ให้ทุน',esc(g.sponsor)):'')+field('สถานะ',g.kind==='rolling'?'เปิดรับตลอดปี':p.state)+
+ (!p.kind?field('ผู้สมัครส่งภายใน',formatTH(p.end)+(p.time?' เวลา '+p.time+' น.':' (ไม่ระบุเวลา)')):g.reference?field('วันที่เกี่ยวข้อง',formatTH(g.reference)+'<small>โปรดตรวจสอบกำหนดส่งจริง</small>'):'')+
+ (g.forward?field('ภาควิชาส่งต่อ',formatTH(g.forward)):'')+'</dl>'+
+ '<div class="actions">'+ext(g.link,ic('link')+'ดูประกาศต้นทาง','primary')+(g.apply&&p.state==='เปิดรับ'?ext(g.apply,'ระบบรับสมัคร','control'):'')+saveButton(g,true)+'</div>'+
+ '<h3>'+(g.unit?'ชื่อโครงการ':'ทุนนี้ใช้ทำอะไร')+'</h3><p>'+esc(g.purpose)+'</p><h3>คุณสมบัติและวิธีสมัคร</h3><p>'+esc(g.eligibility)+'</p>'+
+ (g.note&&g.note!==g.aid?'<h3>เงื่อนไขสำคัญ</h3><p>'+esc(g.note)+'</p>':'')+
+ (dates?'<h3>ช่วงรับสมัคร (เวลาไทย)</h3><p>'+dates+'</p>':'')+
+ (g.amendment?'<p>'+ext(g.amendment,'ช่องทางประกาศขยายเวลา')+'</p>':'')+
+ (g.pdf?'<p>'+ext(g.pdf,'อ่านรายละเอียดจากหน่วยงาน')+'</p>':'')+
+ (others.length?'<h3>โครงการเดียวกัน ช่องทางอื่น</h3>'+others.map(x=>'<button class="alt" data-detail="'+x.id+'">'+esc(org[x.org][0])+' · '+esc(x.unit)+'<small>'+period(x).state+' · '+due(period(x))+'</small></button>').join(''):'')+
+ '<small>ตรวจข้อมูล '+formatTH(g.checked)+' · ยืนยันรายละเอียดกับผู้ให้ทุนก่อนยื่น</small>';
+ modal(g.name,html)
+}
+function more(){
+ const keysToShow=extraKeys();
+ modal('ตัวกรองเพิ่มเติม','<form id="extraForm"><div class="advanced">'+keysToShow.map(k=>'<label>'+keys[k][0]+combo(k,true)+'</label>').join('')+'</div><small>ตัวกรองคณะและชั้นปีจะแสดงเฉพาะรายการที่มีข้อมูลตรงกับตัวเลือก</small><div class="actions"><button class="primary" id="useExtra">แสดงผล</button><button type="button" data-do="reset" class="control">ล้างตัวกรอง</button></div></form>');
+ $('extraForm').onsubmit=e=>{e.preventDefault();$('content').querySelectorAll('select').forEach(el=>filters[el.dataset.key]=el.value);$('modal').close();refresh()}
+}
+function agencies(){
+ modal('หน่วยงานและสถาบัน','<p>เลือกชื่อเพื่อดูรายการของหน่วยงาน รวมรอบที่ผ่านมา</p><input id="agencyQuery" type="search" placeholder="ค้นหาหน่วยงานหรือมหาวิทยาลัย" aria-label="ค้นหาหน่วยงาน"><div class="agencylist" id="agencyList"></div>');
+ const display=()=>{
+ const q=norm($('agencyQuery').value);
+ $('agencyList').innerHTML=orgOptions.filter(([id])=>norm(org[id].slice(0,4).join(' ')).includes(q)).map(([id])=>{
+ const o=org[id],found=rows.filter(g=>g.org===id),active=found.filter(g=>period(g).state==='เปิดรับ').length,normal=found.filter(g=>!isSource(g)).length;
+ return '<button data-agency="'+id+'">'+badge(id)+'<span><b>'+esc(o[0])+'</b><small>'+esc(o[1])+' · '+(normal?'เปิดรับ '+active+' จาก '+normal+' รายการ':'แหล่งติดตาม')+'</small></span></button>'
+ }).join('')||'<p>ไม่พบหน่วยงานที่ค้นหา</p>'
+ };$('agencyQuery').oninput=display;display()
+}
+function about(){modal('เกี่ยวกับหาทุน','<p>หาทุนรวมประกาศการศึกษา งานวิจัย และโอกาสทางธุรกิจ เพื่อเปรียบเทียบคุณสมบัติก่อนยื่นกับเจ้าของทุนโดยตรง</p><h3>อ่านตาราง</h3><p>เลือกชื่อทุนเพื่อดูเงื่อนไข หรือกดชื่อหน่วยงานใต้ชื่อทุนเพื่อเปิดประกาศต้นฉบับ แต่ละช่องทางยื่นนับเป็นหนึ่งรายการ โครงการเดียวกันอาจกำหนดวันปิดต่างกันตามมหาวิทยาลัย</p><h3>วงเงินและสัญชาติ</h3><p>วงเงินแสดงเพดานต่อคนหรือโครงการตามที่ระบุ แยกยอดรางวัลรวมและสิทธิ์ยกเว้นค่าเรียนออกจากเงินที่ผู้สมัครได้รับ สัดส่วนหุ้นไทยเป็นเงื่อนไขของนิติบุคคล คำว่าไม่ระบุสัญชาติหมายถึงต้องตรวจสอบกับผู้ให้ทุน</p><h3>การอัปเดตข้อมูล</h3><p>ต้นแบบนี้คำนวณสถานะและจำนวนวันคงเหลือตามเวลาไทยจากกำหนดที่บันทึกไว้ ประกาศใหม่ต้องตรวจสอบก่อนเพิ่ม หากไม่ระบุเวลาปิด จะแสดงถึงสิ้นวัน ผู้สมัครควรตรวจเวลารับเอกสารของหน่วยงาน</p><h3>ทุนที่บันทึก</h3><p>บันทึกในเบราว์เซอร์นี้เท่านั้น เมื่อล้างข้อมูลเว็บไซต์ รายการจะหายไป</p>')}
+function save(id){
+ saves.has(id)?saves.delete(id):saves.add(id);
+ try{localStorage.setItem('hatun:v1',JSON.stringify([...saves]));storeOK=true}catch{storeOK=false}
+ render();
+ const b=$('content').querySelector('[data-save]');if(b){b.outerHTML=saveButton(rows.find(g=>g.id===id),true)}
+ if(!$('modal').open){$('notice').textContent=(saves.has(id)?'บันทึกทุนแล้ว':'นำออกจากทุนที่บันทึกแล้ว')+(storeOK?'':' · เก็บได้เฉพาะหน้านี้');$('notice').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('notice').hidden=true,2100)}
+}
+function menu(open){$('nav').classList.toggle('open',open);$('mobile').setAttribute('aria-expanded',open)}
+$('mobile').onclick=()=>menu(!$('nav').classList.contains('open'));
+$('saved').onclick=()=>selectView(savedOnly?'all':'saved');
+$('q').oninput=()=>{page=1;render()};
+$('searchbar').onsubmit=e=>{e.preventDefault();page=1;render();$('q').blur();focusResults()};
+$('order').onchange=()=>{page=1;render()};
+$('available').onchange=e=>{filters.status=e.target.checked?'เปิดรับ':'';refresh()};
+$('dismiss').onclick=()=>$('modal').close();
+$('modal').onclick=e=>{if(e.target!==$('modal'))return;const b=e.target.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)$('modal').close()};
+document.addEventListener('change',e=>{
+ const el=e.target,key=el.dataset.key;if(!key)return;
+ if(!el.closest('#extraForm')){filters[key]=el.value;if(key==='school')delete filters.org;refresh();$(primary.includes(key)?'filters':'academics').querySelector('[data-key="'+key+'"]').focus({preventScroll:true})}
+ else{if((key==='school'||key==='org')&&el.value){const other=$('content').querySelector('[data-key="'+(key==='org'?'school':'org')+'"]');if(other){other.value='';other.parentElement.querySelector('span').textContent='ทั้งหมด';other.parentElement.classList.remove('active')}}el.parentElement.querySelector('span').textContent=el.selectedOptions[0].text;el.parentElement.classList.toggle('active',Boolean(el.value))}
+});
+document.addEventListener('click',e=>{
+ if(!e.target.closest('#mobile'))menu(false);
+ const btn=e.target.closest('button,a'),d=btn?.dataset||{},tr=e.target.closest('tr[data-id]');
+ if(d.mode||d.do==='home'){e.preventDefault();selectView(d.mode||'all');return}
+ if(d.do==='history'){delete filters.status;refresh();return}
+ if(d.do==='follow'){selectView('sources',true);return}
+ if(d.detail||tr&&!btn){details(rows.find(g=>g.id===(d.detail||tr.dataset.id)));return}
+ if(d.save){save(d.save);return}
+ if(d.remove){delete filters[d.remove];refresh()}
+ if(d.page){page=Number(d.page);render();focusResults()}
+ if(d.agency){$('modal').close();selectView(rows.some(g=>g.org===d.agency&&!isSource(g))?'all':'sources');filters={org:d.agency};refresh()}
+ if(d.do==='more')more();if(d.do==='orgs')agencies();if(d.do==='about')about();
+ if(d.do==='reset'){filters=savedOnly||mode==='sources'?{}:{status:'เปิดรับ'};$('modal').close();refresh()}
+ if(d.do==='clear'){selectView('all');reset(true)}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+function tick(){
+ const clock=thaiClock();
+ if(clock===now)return;
+ now=clock;
+ render();
+ if($('modal').open){
+  const saved=$('content').querySelector('[data-save]');
+  if(saved){const pos=$('modal').scrollTop;details(rows.find(g=>g.id===saved.dataset.save));$('modal').scrollTop=pos}
+ }
+}
+if(news.length){
+ $('updates').hidden=false;
+ $('updates').innerHTML='<button class="link">'+ic('link')+' ประกาศจากหน่วยงานที่รอตรวจสอบ ('+news.length+')</button>';
+ $('updates').onclick=()=>modal('ประกาศที่รอตรวจสอบ','<p>ระบบพบลิงก์เหล่านี้จากหน้าเว็บของหน่วยงาน ยังไม่ได้ยืนยันวงเงิน คุณสมบัติ หรือสถานะเปิดรับ จึงแยกไว้จากตารางทุน</p><div class="incoming">'+news.map(x=>ext(x.url,esc(x.title)+'<small>'+esc(x.source)+' · พบเมื่อ '+formatTH(x.seen)+'</small>','newitem')).join('')+'</div>')
+}
+document.addEventListener('visibilitychange',tick);setInterval(tick,15000);
+$('stamp').textContent='ตรวจข้อมูล '+formatTH(rows.map(g=>g.checked).sort().at(-1));refresh();

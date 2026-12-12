@@ -1,0 +1,10 @@
+__pycache__/
+watch-state.json
+watch-audit.json
+watch.log
+*.tmp
+.openai/
+.env
+.env.*
+.venv/
+.DS_Store
