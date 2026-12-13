@@ -30,6 +30,9 @@ def validate(data):
             labels=row.get(field,[])
             assert isinstance(labels,list) and len(labels)==len(set(labels)),(row['id'],field)
             assert set(labels)<=options,(row['id'],field)
+        assert isinstance(row.get('marketExpansion',False),bool),row['id']
+        if 'destination' in row:
+            assert row['destination'].strip() and not row.get('country'),row['id']
         if row.get('country'):
             for k in ('basis','funding','access','level','capText'):
                 assert row.get(k,'').strip(),(row['id'],k)

@@ -202,3 +202,61 @@ nav{gap:.65rem;font-size:.875rem}.top{gap:.8rem}#saved{font-size:.875rem}
  #audiences button{font-size:.81rem;padding:5px 6px}
  #audiences span{font-size:.76rem;padding:0 3px;min-width:17px}
 }
+
+/* First-visit grant chooser */
+#goalLaunch{display:inline-flex;align-items:center;gap:7px;color:var(--deep);margin-top:12px;font-size:.94rem;font-weight:600;min-height:28px}
+#goalLaunch:hover span,.goalFoot button:hover{text-decoration:underline;text-underline-offset:4px}
+#goalLaunch .ic{width:17px;height:17px}
+#chooser{width:min(704px,94vw);padding:0;border-radius:24px;max-height:92vh;max-height:92dvh;box-shadow:0 18px 80px #19131a42}
+#chooser::backdrop{background:rgba(24,28,39,.51);backdrop-filter:blur(3px)}
+.goalClose{position:absolute;right:17px;top:17px;z-index:1;display:grid;place-items:center;width:36px;height:36px;color:#555e68;background:white;border-radius:50%;border:1px solid #ece5e2}
+.goalClose:hover{color:var(--deep);border-color:#efb3a7}
+.goalHeader{background:linear-gradient(162deg,#fff8f4 24%,#fff0e9 90%);position:relative;padding:31px 30px 26px}
+.goalHeader h2{font-size:clamp(1.65rem,4.5vw,2rem);letter-spacing:-.025em;line-height:1.4;outline:none}
+.goalHeader h2 span{color:var(--red)}
+.goalHeader p{color:#535760;margin-top:5px;font-size:1rem}
+.flight{width:27%;position:absolute;right:9%;top:24%;pointer-events:none}
+#goalList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:25px 28px 0;gap:12px}
+#goalList button{display:flex;align-items:center;gap:14px;text-align:left;border:1px solid #dee2e9;border-radius:15px;padding:15px;min-height:96px;line-height:1.4;font-weight:650;font-size:1.045rem;transition:border-color .12s,background .12s,box-shadow .12s}
+#goalList button:hover,#goalList button[aria-current=true],#goalList button:focus-visible{border-color:#ed8472;color:var(--deep);background:#fff9f6;box-shadow:0 2px 6px #b5492310}
+.goalIcon{display:grid;place-items:center;width:46px;height:46px;flex:none;border-radius:14px;background:#e2f5ef;color:#10705c}
+.goalIcon .ic{width:26px;height:26px;stroke-width:1.7}
+[data-goal=overseas] .goalIcon{background:#e9f1ff;color:#295fa8}
+[data-goal=research] .goalIcon{background:#e7f6fc;color:#116f90}
+[data-goal=prototype] .goalIcon{background:#f2edff;color:#7741b3}
+[data-goal=market] .goalIcon{background:#fff0da;color:#ac580d}
+[data-goal=other] .goalIcon{background:#ffece7;color:var(--deep)}
+.goalText{display:block;overflow-wrap:anywhere}
+.goalText small{display:block;color:#606a78;font-size:.89rem;font-weight:400;margin-top:3px}
+.goalFoot{display:flex;justify-content:center;padding:12px 18px 16px}
+.goalFoot button{color:var(--deep);font-weight:650;padding:10px 19px;min-height:45px}
+@media(min-width:621px){
+ [data-goal=prototype] .goalText{max-width:11.6em}
+}
+@media(max-width:700px){
+ .flight{width:22%;top:33%;right:10%}
+ #goalList{padding:17px 18px 0;gap:10px}
+ #goalList button{font-size:1rem;gap:11px;padding:12px}
+ .goalIcon{width:40px;height:40px;border-radius:12px}
+ .goalIcon .ic{width:23px;height:23px}
+}
+@media(max-width:620px){
+ #chooser{width:min(94vw,465px);border-radius:19px}
+ .goalHeader{padding:21px 17px 16px}
+ .goalClose{top:12px;right:12px}
+ .goalHeader h2{font-size:clamp(1.32rem,6.3vw,1.65rem);padding-right:36px}
+ .goalHeader p{font-size:.89rem;line-height:1.5}
+ .flight{display:none}
+ #goalList{grid-template-columns:1fr;gap:8px;padding:14px 14px 0}
+ #goalList button{padding:9px 12px;min-height:62px;border-radius:12px}
+ .goalText small{margin-top:1px;font-size:.875rem}
+ .goalFoot{padding:6px 0 8px}
+ #goalLaunch{margin-top:8px;min-height:32px}
+}
+@media(max-height:640px) and (max-width:620px){
+ .goalHeader{padding:15px 14px 11px}
+ .goalHeader p{display:none}
+ #goalList{gap:6px;padding:10px 12px 0}
+ #goalList button{min-height:53px;padding:6px 9px;line-height:1.3}
+ .goalFoot{padding:2px 0 4px}
+}

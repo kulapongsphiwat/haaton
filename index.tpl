@@ -9,6 +9,11 @@
 </head><body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
 <symbol id="mark" viewBox="0 0 50 46"><path fill="#fc553b" d="M2 15.5 46 2 16 23Z"/><path fill="#a52621" d="M16 23 46 2 17 40Z"/><path fill="#d53220" d="m17 40 4-13 7 5Z"/><path fill="#ed3926" d="M21 27 46 2 36 42Z"/></symbol>
+<symbol id="globeIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 9h18M3 15h18"/></symbol>
+<symbol id="labIcon" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.2l-6.3 9.2A1.7 1.7 0 0 0 5.1 21h13.8a1.7 1.7 0 0 0 1.4-2.6L14 9.2V3M7 14c3-2.3 7 2.2 10 0"/><circle cx="11" cy="17" r=".7"/></symbol>
+<symbol id="modelIcon" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5V13"/></symbol>
+<symbol id="shopIcon" viewBox="0 0 24 24"><path d="M4 12v9h16v-9M4.5 3h15l2.5 6a3.35 3.35 0 0 1-6.67 0 3.34 3.34 0 0 1-6.66 0A3.35 3.35 0 0 1 2 9L4.5 3ZM9 21v-6h6v6M8.67 9l.8-6m5.86 6-.8-6"/></symbol>
+<symbol id="shapesIcon" viewBox="0 0 24 24"><circle cx="17.5" cy="6.5" r="3.5"/><rect x="3" y="3" width="7" height="7" rx="1.7"/><path d="m6.5 13-4 7.5h8L6.5 13ZM17.5 13v8m-4-4h8"/></symbol>
 <symbol id="graduate" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v7"/></symbol>
 <symbol id="caseIcon" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="14" rx="2.5"/><path d="M8 7V4.5Q8 3 9.5 3h5Q16 3 16 4.5V7M3 12q9 4 18 0M12 13v3"/></symbol>
 <symbol id="officeIcon" viewBox="0 0 24 24"><path d="M2 21h20M4 21V4q0-1 1-1h9q1 0 1 1v17M15 9h4q1 0 1 1v11M8 7h.4m3.2 0h.4M8 11h.4m3.2 0h.4M8 15h.4m3.2 0h.4M9 21v-2h2v2"/></symbol>
@@ -69,7 +74,8 @@
 <form id="searchbar" role="search">
 <svg class="ic"><use href="#search"/></svg>
 <input id="q" type="search" autocomplete="off" aria-label="ค้นหาทุน" placeholder="ค้นหาชื่อทุน หน่วยงาน หรือสาขาวิชา">
-<button class="primary">ค้นหา</button></form></div>
+<button class="primary">ค้นหา</button></form>
+<button id="goalLaunch" data-do="choose" aria-haspopup="dialog" aria-controls="chooser" hidden><svg class="ic" aria-hidden="true"><use href="#grid"/></svg><span id="goalAction">เลือกประเภททุน</span></button></div>
 </div></section>
 <div class="wrap" id="listing">
 <noscript><style>nav,#saved,#mobile,#searchbar,.toolbar,.order,footer button{display:none!important}.tablebox tr{cursor:auto}</style><p style="padding-top:1rem">ตัวอย่าง 10 รายการแรก ณ วันที่ตรวจข้อมูล กดชื่อทุนเพื่ออ่านประกาศ เปิดไฟล์ในเบราว์เซอร์ที่รองรับ JavaScript เพื่อค้นหาและดูรายการทั้งหมด</p></noscript>
@@ -84,6 +90,16 @@
 <div id="related" hidden></div><div class="pages"><span id="range"></span><div id="pages"></div></div>
 </div></main>
 <footer><div class="wrap"><span>หาทุน · โปรดตรวจเงื่อนไขและวันปิดรับกับเจ้าของทุนก่อนสมัคร</span><button data-do="about">ที่มาของข้อมูล</button></div></footer>
+<dialog id="chooser" aria-labelledby="goalTitle">
+<button class="goalClose" data-do="skip" aria-label="ปิดหน้าต่างเลือกทุน"><svg class="ic" aria-hidden="true"><use href="#close"/></svg></button>
+<div class="goalHeader">
+<svg aria-hidden="true" class="flight" viewBox="0 0 196 76" fill="none"><path d="M3 67C35 61 71 24 80 42S49 65 60 38 120 35 149 23" stroke="#ed8975" stroke-dasharray="4 5" stroke-linecap="round" stroke-width="1.7"/><use href="#mark" x="139" y="1" width="49" height="46"/><path d="m107 39 2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM123 6l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5Z" fill="#f6a48d"/></svg>
+<h2 id="goalTitle" tabindex="-1" autofocus>คุณตามหา<span>ทุนแบบไหน?</span></h2>
+<p>เลือกประเภททุนที่สนใจเพื่อดูรายการที่ตรงกับคุณ</p>
+</div>
+<div id="goalList"></div>
+<div class="goalFoot"><button data-do="browse">ดูทุนทั้งหมด</button></div>
+</dialog>
 <dialog id="modal" aria-labelledby="dialogTitle"><div class="modalTop"><h2 id="dialogTitle"></h2><button id="dismiss" aria-label="ปิดหน้าต่าง"><svg class="ic"><use href="#close"/></svg></button></div><div id="content"></div></dialog>
 <div id="notice" role="status" hidden></div>
 <script id="catalog" type="application/json">__DATA__</script>

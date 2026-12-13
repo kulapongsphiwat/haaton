@@ -337,6 +337,7 @@
     },
     {
       "id": "ted-market-70",
+      "marketExpansion": true,
       "roles": ["เอกชน"],
       "org": "ted",
       "name": "ทุนขยายตลาดธุรกิจนวัตกรรม",
@@ -514,6 +515,7 @@
     },
     {
       "id": "nia-safe-70",
+      "marketExpansion": true,
       "roles": ["เอกชน"],
       "org": "nia",
       "name": "นวัตกรรมเพื่อเมืองปลอดภัย",
@@ -1930,6 +1932,7 @@
     },
     {
       "id": "swu-jp-69-swu",
+      "destination": "ญี่ปุ่น",
       "group": "swu-jp-69",
       "org": "swu",
       "name": "ทุนเรียนที่ญี่ปุ่น เอกภาษาญี่ปุ่น",
