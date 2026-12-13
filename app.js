@@ -200,14 +200,15 @@ function goalFilters(key){
  return f;
 }
 function openCount(key){return rows.filter(g=>g.goals.includes(key)&&period(g).state==='เปิดรับ').length}
-const visitKey='hatun:chooser:v1';
+// Only suppress the welcome dialog for this tab. Saved grants remain in localStorage.
+const visitKey='hatun:chooser:session';
 function firstVisit(){
  const route=window.location?.hash||'';
  if(route&&route!=='#home'&&route!=='#')return false;
- try{return !localStorage.getItem(visitKey)}catch{return true}
+ try{return !sessionStorage.getItem(visitKey)}catch{return true}
 }
 function rememberVisit(){
- try{localStorage.setItem(visitKey,'seen')}catch{/* Storage is optional. */}
+ try{sessionStorage.setItem(visitKey,'seen')}catch{/* Storage is optional. */}
 }
 function chooseGoal(){
  const current=currentGoal();
@@ -217,7 +218,7 @@ function chooseGoal(){
   const title=goal.label.replace('ต้นแบบผลิตภัณฑ์','ต้นแบบ<br>ผลิตภัณฑ์');
   return '<button data-goal="'+key+'" aria-label="'+goal.label+'" aria-describedby="count-'+key+'"'+(key===current?' aria-current="true"':'')+'><span class="goalIcon">'+ic(goal.icon)+'</span><span class="goalText">'+title+'<small id="count-'+key+'">'+caption+'</small></span></button>';
  }).join('');
- $('chooser').showModal();
+ if(!$('chooser').open)$('chooser').showModal();
  $('chooser').scrollTop=0;
 }
 function closeChooser(){
@@ -405,7 +406,15 @@ function loadView(){
  if(mode!=='abroad'&&Object.hasOwn(audiences,audience))filters.audience=audience;
  $('q').value='';$('order').value='soon';refresh();
 }
-window.addEventListener?.('hashchange',loadView);
-const welcome=firstVisit();
-loadView();
-if(welcome&&typeof $('chooser').showModal==='function')chooseGoal();
+function enterView(initial=false){
+ // Check the incoming URL before loadView normalizes it. A shared filter opens straight to results.
+ const prompt=window.location?.hash==='#choose'||(initial&&firstVisit());
+ if(!initial){
+  if($('modal').open)$('modal').close();
+  if($('chooser').open&&!prompt)$('chooser').close();
+ }
+ loadView();
+ if(prompt&&typeof $('chooser').showModal==='function')chooseGoal();
+}
+window.addEventListener?.('hashchange',()=>enterView());
+enterView(true);
