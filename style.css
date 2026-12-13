@@ -158,3 +158,47 @@ nav{gap:.65rem;font-size:.875rem}.top{gap:.8rem}#saved{font-size:.875rem}
 #academics>.combo .ic,#filters .combo .ic{flex-shrink:0}
 #abroadNote{font-size:.875rem}td:nth-child(2) small{display:none}
 }
+
+/* Main navigation and applicant groups */
+@media(min-width:1101px){
+ .top{gap:clamp(18px,2vw,28px)}
+ nav{gap:clamp(14px,1.55vw,24px);font-size:clamp(.925rem,1.25vw,1rem)}
+}
+@media(min-width:801px) and (max-width:1100px){
+ .top{height:auto;flex-wrap:wrap;row-gap:0;padding-top:10px}
+ nav{order:2;width:100%;height:48px;justify-content:space-between;gap:7px;font-size:clamp(.875rem,1.55vw,1rem)}
+}
+#audiences{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:22px 0 0;color:#47505f;font-size:.95rem}
+#audiences strong{color:var(--ink);margin-right:5px;font-size:1rem}
+#audiences button{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;font-weight:600;min-height:40px;border:1px solid var(--line);border-radius:24px;padding:6px 13px;background:#fff}
+#audiences span{font-size:.82rem;line-height:1.5;min-width:21px;text-align:center;padding:0 5px;border-radius:15px;background:#f1f3f6;color:#515b6c;font-variant-numeric:tabular-nums}
+#audiences .ic{width:18px;height:18px}
+#audiences button:hover{color:var(--deep);border-color:#ea7e6e}
+#audiences button[aria-pressed=true]{background:var(--blush);border-color:#f6a391;color:var(--deep)}
+#audiences button[aria-pressed=true] span{color:white;background:var(--deep)}
+#audiences:not([hidden])+.toolbar{padding-top:16px}
+.tag.track{white-space:normal;max-width:100%;overflow-wrap:anywhere;background:#eaf2ff;color:#235fb5}
+.tag.track[data-type="พัฒนาต้นแบบ"]{background:#f2edff;color:#7740b1}
+@media(max-width:1020px){
+ #audiences{gap:7px;font-size:.89rem}
+ #audiences button{padding:5px 9px;gap:5px}
+}
+@media(max-width:910px){
+ #audiences .ic{display:none}
+}
+@media(max-width:800px){
+ #audiences{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-top:14px}
+ #audiences button{min-height:40px;border-radius:10px;justify-content:flex-start;padding:5px 12px}
+ #audiences span{margin-left:auto}
+ #audiences .ic{display:block}
+ #audiences button:first-of-type{justify-self:end;border-radius:20px;min-height:34px;padding:4px 11px}
+ #audiences:not([hidden])+.toolbar{padding-top:12px}
+}
+@media(max-width:480px){
+ #audiences .ic{display:none}
+ #audiences button{font-size:.875rem;padding:5px 9px;gap:3px}
+}
+@media(max-width:370px){
+ #audiences button{font-size:.81rem;padding:5px 6px}
+ #audiences span{font-size:.76rem;padding:0 3px;min-width:17px}
+}

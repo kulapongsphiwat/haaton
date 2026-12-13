@@ -25,6 +25,11 @@ def validate(data):
         for k in ('name','type','forWhom','nat','aid','link','purpose','eligibility','checked'):
             assert row[k].strip(),(row['id'],k)
         date.fromisoformat(row['checked'])
+        for field,options in (('roles',{'นักศึกษา','ผู้ประกอบการ','เอกชน','อาจารย์'}),
+                              ('tracks',{'วิจัย','พัฒนาต้นแบบ'})):
+            labels=row.get(field,[])
+            assert isinstance(labels,list) and len(labels)==len(set(labels)),(row['id'],field)
+            assert set(labels)<=options,(row['id'],field)
         if row.get('country'):
             for k in ('basis','funding','access','level','capText'):
                 assert row.get(k,'').strip(),(row['id'],k)

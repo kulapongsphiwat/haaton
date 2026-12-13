@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="th"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>หาทุน | ค้นหาทุนการศึกษา ทุนวิจัย และทุนธุรกิจ</title>
+<title>หาทุน | ค้นหาทุนการศึกษา ทุนวิจัย ทุนพัฒนาต้นแบบ และทุนธุรกิจ</title>
 <meta name="description" content="เปรียบเทียบทุนในไทยและทุนต่างประเทศที่คนไทยสมัครได้ ดูคุณสมบัติ วงเงิน เงินสมทบ และวันปิดรับ พร้อมลิงก์ประกาศต้นทาง">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath fill='%23ef442e' d='M1 16L43 3 31 42 19 29 11 37 13 24 38 7 10 21Z'/%3E%3C/svg%3E">
@@ -10,6 +10,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
 <symbol id="mark" viewBox="0 0 50 46"><path fill="#fc553b" d="M2 15.5 46 2 16 23Z"/><path fill="#a52621" d="M16 23 46 2 17 40Z"/><path fill="#d53220" d="m17 40 4-13 7 5Z"/><path fill="#ed3926" d="M21 27 46 2 36 42Z"/></symbol>
 <symbol id="graduate" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v7"/></symbol>
+<symbol id="caseIcon" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="14" rx="2.5"/><path d="M8 7V4.5Q8 3 9.5 3h5Q16 3 16 4.5V7M3 12q9 4 18 0M12 13v3"/></symbol>
+<symbol id="officeIcon" viewBox="0 0 24 24"><path d="M2 21h20M4 21V4q0-1 1-1h9q1 0 1 1v17M15 9h4q1 0 1 1v11M8 7h.4m3.2 0h.4M8 11h.4m3.2 0h.4M8 15h.4m3.2 0h.4M9 21v-2h2v2"/></symbol>
+<symbol id="teachIcon" viewBox="0 0 24 24"><path d="M4 6V3h17v13h-7M11 13l5-5m-4 13v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="7" cy="10" r="2.6"/></symbol>
 <symbol id="search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="7.2"/><path d="m16 16 5 5"/></symbol>
 <symbol id="book" viewBox="0 0 24 24"><path d="M6.8 3.4h10.4A1.8 1.8 0 0 1 19 5.2v16l-7-4.6-7 4.6v-16a1.8 1.8 0 0 1 1.8-1.8Z"/></symbol>
 <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M2.6 20v-1.3c0-2.7 2.1-4.3 5-4.3h2.8c3 0 5 1.6 5 4.3V20M16 5a3.5 3.5 0 0 1 0 6.4M18 14.7c2 .5 3.4 2 3.4 4V20"/></symbol>
@@ -27,7 +30,7 @@
 </defs></svg>
 <header><div class="wrap top">
 <a href="#home" class="brand" data-do="home" aria-label="หาทุน หน้าหลัก"><svg aria-hidden="true"><use href="#mark"/></svg>หาทุน</a>
-<nav aria-label="เมนูหลัก" id="nav"><a href="#home" class="current" data-mode="all">ค้นหาทุน</a><button data-mode="abroad" aria-label="ทุนต่างประเทศ">ทุนต่างประเทศ</button><button data-mode="uni">ทุนมหาวิทยาลัย</button><button data-mode="sources">ติดตามประกาศ</button><button data-do="orgs">หน่วยงาน</button></nav>
+<nav aria-label="เมนูหลัก" id="nav"><a href="#home" class="current" data-mode="all">ค้นหาทุน</a><button data-mode="abroad" aria-label="ทุนต่างประเทศ">ทุนต่างประเทศ</button><button data-mode="uni">ทุนมหาวิทยาลัย</button><a href="#research" data-mode="research">ทุนวิจัย/ทุนพัฒนาต้นแบบ</a><button data-mode="sources">ติดตามประกาศ</button><button data-do="orgs">หน่วยงาน</button></nav>
 <button id="saved" class="control" aria-pressed="false"><svg class="ic"><use href="#book"/></svg>ทุนที่บันทึก <span id="count">0</span></button>
 <button id="mobile" aria-label="เมนูหลัก" aria-controls="nav" aria-expanded="false"><svg class="ic"><use href="#menu"/></svg></button>
 </div></header>
@@ -71,6 +74,7 @@
 <div class="wrap" id="listing">
 <noscript><style>nav,#saved,#mobile,#searchbar,.toolbar,.order,footer button{display:none!important}.tablebox tr{cursor:auto}</style><p style="padding-top:1rem">ตัวอย่าง 10 รายการแรก ณ วันที่ตรวจข้อมูล กดชื่อทุนเพื่ออ่านประกาศ เปิดไฟล์ในเบราว์เซอร์ที่รองรับ JavaScript เพื่อค้นหาและดูรายการทั้งหมด</p></noscript>
 <div id="updates" hidden></div>
+<div id="audiences" role="group" aria-label="ทุนตามกลุ่มผู้สมัคร" hidden></div>
 <div class="toolbar"><div id="filters"></div>
 <label class="toggle"><input id="available" type="checkbox" role="switch" checked><i></i>เฉพาะทุนที่เปิดรับ</label></div>
 <div id="academics" hidden></div><p id="abroadNote" hidden></p><div id="chips"></div>
