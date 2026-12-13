@@ -119,7 +119,7 @@ td:nth-child(5) small{white-space:normal}
 .badge[data-org=psu],.badge[data-org=ku],.badge[data-org=cu],.badge[data-org=ru],.badge[data-org=mu],.badge[data-org=tu]{font-size:1.05rem}
 .badge[data-org=kmitl],.badge[data-org=kmutt],.badge[data-org=kmutnb]{font-size:.74rem}
 td .badge{border-radius:12px;background:color-mix(in srgb,currentColor 4%,white);border:1px solid color-mix(in srgb,currentColor 16%,white)}
-#agencyQuery{width:100%;border:1px solid #d9dde3;border-radius:10px;padding:10px 14px;margin-bottom:10px;background:white}
+#portalQuery,#agencyQuery{width:100%;border:1px solid #d9dde3;border-radius:10px;padding:10px 14px;margin-bottom:10px;background:white}
 #content .actions{margin:0 0 18px}
 #content .caution{margin:16px 0;background:#fff6e7;padding:12px;border-radius:8px;color:#824617}
 #content .alt{display:block;width:100%;border:1px solid var(--line);padding:12px;border-radius:9px;margin-bottom:13px;color:var(--deep)}
@@ -260,3 +260,10 @@ nav{gap:.65rem;font-size:.875rem}.top{gap:.8rem}#saved{font-size:.875rem}
  #goalList button{min-height:53px;padding:6px 9px;line-height:1.3}
  .goalFoot{padding:2px 0 4px}
 }
+
+.direct{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center}
+.direct a,.direct button,.portal{color:#963622;font-weight:600;text-decoration:none}
+.direct a:hover,.direct button:hover,.portal:hover{text-decoration:underline}
+.portal{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:12px 4px}
+.portal .ic{flex:none}
+footer .wrap{flex-wrap:wrap;gap:10px}

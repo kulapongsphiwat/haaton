@@ -89,7 +89,7 @@
 <div class="tablebox"><table><thead><tr><th>ชื่อทุน / หน่วยงาน</th><th>ประเภททุน</th><th>ผู้สมัคร / สัญชาติ</th><th>วงเงินสูงสุด / สิทธิ์</th><th id="dateHead">ปิดรับสมัคร</th><th aria-label="บันทึกทุน"></th></tr></thead><tbody id="body"></tbody></table><div id="empty" hidden></div></div>
 <div id="related" hidden></div><div class="pages"><span id="range"></span><div id="pages"></div></div>
 </div></main>
-<footer><div class="wrap"><span>หาทุน · โปรดตรวจเงื่อนไขและวันปิดรับกับเจ้าของทุนก่อนสมัคร</span><button data-do="about">ที่มาของข้อมูล</button></div></footer>
+<footer><div class="wrap"><span>หาทุน · โปรดตรวจเงื่อนไขและวันปิดรับกับเจ้าของทุนก่อนสมัคร</span><div class="direct"><a href="#schools" data-mode="schools">ทุนโรงเรียนและอาชีวะ</a><a href="#corporate" data-mode="corporate">ทุนจากบริษัท</a><button data-do="portals">เว็บสถานศึกษา</button><button data-do="about">ที่มาของข้อมูล</button></div></div></footer>
 <dialog id="chooser" aria-labelledby="goalTitle">
 <button class="goalClose" data-do="skip" aria-label="ปิดหน้าต่างเลือกทุน"><svg class="ic" aria-hidden="true"><use href="#close"/></svg></button>
 <div class="goalHeader">

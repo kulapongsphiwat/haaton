@@ -7,10 +7,17 @@ BASE=Path(__file__).resolve().parent
 read=lambda name:(BASE/name).read_text(encoding='utf-8')
 def directory():
     data=json.loads(read('catalog.json'))
-    new=json.loads(read('scholarships.json'))
-    assert not set(data['org']).intersection(new['org'])
-    data['org'].update(new['org'])
-    data['rows'].extend(new['rows'])
+    for path in ('scholarships.json','discovery.json'):
+        new=json.loads(read(path))
+        assert not set(data['org']).intersection(new['org'])
+        data['org'].update(new['org'])
+        data['rows'].extend(new['rows'])
+        data['schools'].extend(new.get('schools',[]))
+        data.setdefault('directories',[]).extend(new.get('directories',[]))
+    assert len(set(data['schools']))==len(data['schools']) and set(data['schools'])<=data['org'].keys()
+    for label,link in data['directories']:
+        u=urlsplit(link)
+        assert label.strip() and u.scheme=='https' and u.hostname and not u.username
     return data
 
 def validate(data):
@@ -25,6 +32,10 @@ def validate(data):
         for k in ('name','type','forWhom','nat','aid','link','purpose','eligibility','checked'):
             assert row[k].strip(),(row['id'],k)
         date.fromisoformat(row['checked'])
+        for tag in ('corporate','isSchool','announced','alsoDomestic'):
+            assert isinstance(row.get(tag,False),bool),row['id']
+        if row.get('announced'): assert row['rounds'] and not row['rounds'][0][0],row['id']
+        if 'destinations' in row: assert row.get('country') and all(row['destinations'])
         for field,options in (('roles',{'นักศึกษา','ผู้ประกอบการ','เอกชน','อาจารย์'}),
                               ('tracks',{'วิจัย','พัฒนาต้นแบบ'})):
             labels=row.get(field,[])
@@ -64,6 +75,7 @@ def initial_page(data,html):
         return f'{d} {month_name} {year+543}'
     active=[]
     for g in data['rows']:
+        if g.get('announced'): continue
         if g.get('kind')=='rolling':
             active.append(('9999-12-31','',g))
             continue
