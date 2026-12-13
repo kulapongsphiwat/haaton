@@ -140,3 +140,21 @@ td .badge{border-radius:12px;background:color-mix(in srgb,currentColor 4%,white)
 @media(min-width:801px) and (max-width:910px){.top{gap:14px}nav{gap:12px;font-size:.875rem}.top #saved{padding:0 7px;gap:4px}.grant .title{font-size:.97rem}.top .brand{font-size:1.42rem;gap:3px}}
 @media(max-width:560px){.hero .sky{right:-5%;max-width:47%;top:6%}.toolbar{gap:12px}#filters{grid-template-columns:repeat(6,minmax(0,1fr))}.hero h1{max-width:75%}.hero p{max-width:67%}}
 @media(max-width:360px){.summary .order>span{max-width:93px}.hero .sky{max-width:43%}.top .brand{font-size:1.32rem}#stamp{max-width:145px}}
+
+.destination{color:#115c57;font-weight:700;margin-right:.55rem}
+#abroadNote{font-size:.91rem;color:#505965;line-height:1.55;margin:.7rem 0 0}
+.stage{font-size:.85rem;color:#545d6b}
+td .amt,td small,.grant .title,.meta{overflow-wrap:anywhere;white-space:normal}
+td:nth-child(2) small{font-size:.85rem;line-height:1.4}
+#academics .combo,.advanced .combo,#filters .combo{min-width:0}
+@media(min-width:801px) and (max-width:1100px){
+.top{gap:1.2rem}nav{gap:1.05rem;font-size:.935rem}.top .brand{font-size:1.45rem;gap:.2rem}.top .brand svg{width:34px}#saved{padding:0 9px}
+}
+@media(min-width:801px) and (max-width:910px){
+nav{gap:.65rem;font-size:.875rem}.top{gap:.8rem}#saved{font-size:.875rem}
+}
+@media(max-width:800px){
+#academics>.combo span,#filters .combo span{max-width:100%}
+#academics>.combo .ic,#filters .combo .ic{flex-shrink:0}
+#abroadNote{font-size:.875rem}td:nth-child(2) small{display:none}
+}

@@ -6,7 +6,7 @@ from urllib.parse import urljoin,urlsplit,urlunsplit
 from urllib.request import Request,urlopen
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from build import BASE,build,read
+from build import BASE,build,read,directory
 
 SOURCES={
  'วช.':['https://nrct.go.th/news/list/299'],
@@ -42,7 +42,12 @@ SOURCES.update({
  'ม.บูรพา อุทยานวิทยาศาสตร์':['https://eastpark.buu.ac.th/'],
  'แม่ฟ้าหลวง นวัตกรรม':['https://mfii.mfu.ac.th/']
 })
-CALL=re.compile(r'รับข้อเสนอ|รับสมัคร.{0,80}ทุน|ทุน.{0,80}รับสมัคร|สมัคร.{0,20}โครงการ|ขยายเวลา|ทุนวิจัย|ทุนการศึกษา|ทุนสนับสนุน|ทุนอุดหนุน|ทุนให้เปล่า|call for proposals|scholarship|startup fund|ทุนประกวด|บ่มเพาะธุรกิจ|TED Youth|startup thailand league|IRTC',re.I)
+# Weekly review only. Include official scholarship pages, skipping duplicate pages and documents.
+for row in json.loads(read('scholarships.json'))['rows']:
+    if not row.get('country') or urlsplit(row['link']).path.lower().endswith(('.pdf','.ashx')):continue
+    if not any(row['link'] in links for links in SOURCES.values()):
+        SOURCES[row['country']+' · '+row['id']]=[row['link']]
+CALL=re.compile(r'รับข้อเสนอ|รับสมัคร.{0,80}ทุน|ทุน.{0,80}รับสมัคร|สมัคร.{0,20}โครงการ|ขยายเวลา|ทุนวิจัย|ทุนการศึกษา|ทุนสนับสนุน|ทุนอุดหนุน|ทุนให้เปล่า|call for proposals|scholarship|fellowship|tuition waiver|bursary|application deadline|startup fund|ทุนประกวด|บ่มเพาะธุรกิจ|TED Youth|startup thailand league|IRTC',re.I)
 SKIP=re.compile(r'ประกาศผล|ผลการพิจารณา|จัดซื้อ|รับสมัครงาน|รายชื่อผู้|ผู้ผ่านการ|ประกาศผู้ชนะ|ประกวดราคา|สมัครสมาชิก|สมัครพนักงาน')
 def host(url):
     return (urlsplit(url).hostname or '').lower().removeprefix('www.')
@@ -119,7 +124,7 @@ def main():
     today=datetime.now(timezone(timedelta(hours=7))).date().isoformat()
     db=json.loads(read('watch-state.json')) if (BASE/'watch-state.json').exists() else {}
     with ThreadPoolExecutor(max_workers=3) as pool:
-        audit=update(pool.map(scan,[(k,u) for k,urls in SOURCES.items() for u in urls]),db,today,json.loads(read('catalog.json')))
+        audit=update(pool.map(scan,[(k,u) for k,urls in SOURCES.items() for u in urls]),db,today,directory())
     atomic('watch-audit.json',audit)
     good=sum(not a['error'] for a in audit.values())
     print('Readable sources:',good,'of',len(audit))

@@ -2,7 +2,7 @@
 <html lang="th"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>หาทุน | ค้นหาทุนการศึกษา ทุนวิจัย และทุนธุรกิจ</title>
-<meta name="description" content="เปรียบเทียบทุนภาครัฐและเอกชนในไทย ดูคุณสมบัติ วงเงิน เงินสมทบ และวันปิดรับ พร้อมลิงก์ประกาศต้นทาง">
+<meta name="description" content="เปรียบเทียบทุนในไทยและทุนต่างประเทศที่คนไทยสมัครได้ ดูคุณสมบัติ วงเงิน เงินสมทบ และวันปิดรับ พร้อมลิงก์ประกาศต้นทาง">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath fill='%23ef442e' d='M1 16L43 3 31 42 19 29 11 37 13 24 38 7 10 21Z'/%3E%3C/svg%3E">
 <style>/*STYLE*/</style>
@@ -27,7 +27,7 @@
 </defs></svg>
 <header><div class="wrap top">
 <a href="#home" class="brand" data-do="home" aria-label="หาทุน หน้าหลัก"><svg aria-hidden="true"><use href="#mark"/></svg>หาทุน</a>
-<nav aria-label="เมนูหลัก" id="nav"><a href="#home" class="current" data-mode="all">ค้นหาทุน</a><button data-mode="uni">ทุนมหาวิทยาลัย</button><button data-mode="sources">ติดตามประกาศ</button><button data-do="orgs">หน่วยงาน</button></nav>
+<nav aria-label="เมนูหลัก" id="nav"><a href="#home" class="current" data-mode="all">ค้นหาทุน</a><button data-mode="abroad" aria-label="ทุนต่างประเทศ">ทุนต่างประเทศ</button><button data-mode="uni">ทุนมหาวิทยาลัย</button><button data-mode="sources">ติดตามประกาศ</button><button data-do="orgs">หน่วยงาน</button></nav>
 <button id="saved" class="control" aria-pressed="false"><svg class="ic"><use href="#book"/></svg>ทุนที่บันทึก <span id="count">0</span></button>
 <button id="mobile" aria-label="เมนูหลัก" aria-controls="nav" aria-expanded="false"><svg class="ic"><use href="#menu"/></svg></button>
 </div></header>
@@ -61,8 +61,8 @@
 <circle cx="562" cy="55" r="3"/><circle cx="229" cy="183" r="2.5"/></g>
 <g stroke="#f29980" stroke-width="2.3" stroke-linecap="round"><path d="m295 112 20 8m-42-5 30 12m206-75 9-2m-16 16 23 3"/></g>
 </svg>
-<div class="heroText"><h1 id="headline">ค้นหาทุน<span>ในไทย</span></h1>
-<p id="intro">รวมทุนการศึกษา ทุนวิจัย และทุนธุรกิจ จากภาครัฐและเอกชน</p>
+<div class="heroText"><h1 id="headline">ค้นหา<span>ทุน</span></h1>
+<p id="intro">ทุนการศึกษา วิจัย และธุรกิจในไทย พร้อมทุนเรียนต่อต่างประเทศ</p>
 <form id="searchbar" role="search">
 <svg class="ic"><use href="#search"/></svg>
 <input id="q" type="search" autocomplete="off" aria-label="ค้นหาทุน" placeholder="ค้นหาชื่อทุน หน่วยงาน หรือสาขาวิชา">
@@ -73,9 +73,9 @@
 <div id="updates" hidden></div>
 <div class="toolbar"><div id="filters"></div>
 <label class="toggle"><input id="available" type="checkbox" role="switch" checked><i></i>เฉพาะทุนที่เปิดรับ</label></div>
-<div id="academics" hidden></div><div id="chips"></div>
+<div id="academics" hidden></div><p id="abroadNote" hidden></p><div id="chips"></div>
 <div class="summary"><div class="tally"><h2 id="result" role="status"></h2><span id="stamp"></span></div><div class="combo order"><svg class="ic"><use href="#sort"/></svg><span id="orderLabel"></span><svg class="ic chev"><use href="#down"/></svg>
-<select id="order" aria-label="เรียงลำดับ"><option value="soon">ปิดรับเร็วที่สุด</option><option value="largest">วงเงินสูงสุดก่อน</option><option value="smallest">วงเงินต่ำสุดก่อน</option><option value="recent">เปิดรับล่าสุด</option><option value="name">ชื่อทุน ก–ฮ</option></select></div></div>
+<select id="order" aria-label="เรียงลำดับ"><option value="soon">ปิดรับเร็วที่สุด</option><option value="largest">วงเงินบาทสูงสุดก่อน</option><option value="smallest">วงเงินบาทต่ำสุดก่อน</option><option value="recent">เปิดรับล่าสุด</option><option value="name">ชื่อทุน ก–ฮ</option></select></div></div>
 <div class="tablebox"><table><thead><tr><th>ชื่อทุน / หน่วยงาน</th><th>ประเภททุน</th><th>ผู้สมัคร / สัญชาติ</th><th>วงเงินสูงสุด / สิทธิ์</th><th id="dateHead">ปิดรับสมัคร</th><th aria-label="บันทึกทุน"></th></tr></thead><tbody id="body"></tbody></table><div id="empty" hidden></div></div>
 <div id="related" hidden></div><div class="pages"><span id="range"></span><div id="pages"></div></div>
 </div></main>

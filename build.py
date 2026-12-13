@@ -5,6 +5,14 @@ from pathlib import Path
 from urllib.parse import urlsplit
 BASE=Path(__file__).resolve().parent
 read=lambda name:(BASE/name).read_text(encoding='utf-8')
+def directory():
+    data=json.loads(read('catalog.json'))
+    new=json.loads(read('scholarships.json'))
+    assert not set(data['org']).intersection(new['org'])
+    data['org'].update(new['org'])
+    data['rows'].extend(new['rows'])
+    return data
+
 def validate(data):
     ids=set()
     for key,org in data['org'].items():
@@ -17,7 +25,12 @@ def validate(data):
         for k in ('name','type','forWhom','nat','aid','link','purpose','eligibility','checked'):
             assert row[k].strip(),(row['id'],k)
         date.fromisoformat(row['checked'])
-        for k in ('link','apply','pdf','amendment'):
+        if row.get('country'):
+            for k in ('basis','funding','access','level','capText'):
+                assert row.get(k,'').strip(),(row['id'],k)
+            if row['rounds']: assert row['local'] and row['dueFor']
+            assert row['cap'] is None, 'THB filters cannot compare foreign awards'
+        for k in ('link','apply','pdf','amendment','evidence'):
             if k in row:
                 url=urlsplit(row[k])
                 assert url.scheme=='https' and url.hostname and not url.username
@@ -56,10 +69,11 @@ def initial_page(data,html):
         year=' · ปี '+str(g['year']) if g['year'] else ''
         money=f'{g["cap"]:,} บาท' if g['cap'] else g.get('capText','ไม่ระบุ')
         sector=g.get('sector',org[2])
+        place=(g['country']+' · ') if g.get('country') else ''
         nat=g['nat'] if g['nat']!='ไม่ระบุ' else 'ไม่ระบุสัญชาติ'
         return (f'<tr class="{g.get("kind","")}"><td><div class="grant"><span class="badge" data-org="{g["org"]}" style="color:{org[4]}">{e(org[3])}</span>'
                 f'<div><a class="title" target="_blank" rel="noopener noreferrer" href="{e(g["link"])}">{e(g["name"])}</a>'
-                f'<div class="meta">{e(org[0])} · {e(sector)}{year}</div></div></div></td>'
+                f'<div class="meta">{e(place)}{e(org[0])} · {e(sector)}{year}</div></div></div></td>'
                 f'<td><span class="tag" data-type="{e(g["type"])}">{e(g["type"])}</span></td>'
                 f'<td>{e(g["forWhom"])}<small>{e(nat)}</small></td>'
                 f'<td><span class="amt">{e(money)}</span><small>{e(g["aid"])}</small></td>'
@@ -69,7 +83,7 @@ def initial_page(data,html):
             .replace('id="result" role="status"></h2>',f'id="result" role="status">พบ <strong>{len(active)}</strong> รายการ</h2>')
             .replace('id="stamp"></span>','id="stamp">ตรวจข้อมูล '+short(stamp)+'</span>'))
 def build():
-    data=json.loads(read('catalog.json'))
+    data=directory()
     count=validate(data)
     if (BASE/'watch-state.json').exists():
         from watch import SOURCES,safe
@@ -86,7 +100,7 @@ def build():
     out=BASE/'dist'
     out.mkdir(exist_ok=True)
     temp=out/'index.html.tmp'
-    temp.write_text(html,encoding='utf-8')
+    temp.write_bytes(html.encode('utf-8'))
     os.replace(temp,out/'index.html')
     print(f'{count} entries, {len(data["org"])} agencies, {len(html.encode())} bytes')
 if __name__=='__main__':build()
