@@ -5,8 +5,15 @@ from pathlib import Path
 from urllib.parse import urlsplit
 BASE=Path(__file__).resolve().parent
 read=lambda name:(BASE/name).read_text(encoding='utf-8')
+BUSINESS_ENTRY = {
+    'registered': 'ต้องจดทะเบียนนิติบุคคล',
+    'forming': 'ยื่นได้ระหว่างจดทะเบียน',
+    'individual': 'บุคคลหรือทีมยื่นได้',
+}
+
 def directory():
     data=json.loads(read('catalog.json'))
+    data['businessEntryLabels']=BUSINESS_ENTRY
     for path in ('scholarships.json','discovery.json'):
         new=json.loads(read(path))
         assert not set(data['org']).intersection(new['org'])
@@ -34,6 +41,8 @@ def validate(data):
         date.fromisoformat(row['checked'])
         for tag in ('corporate','isSchool','announced','alsoDomestic'):
             assert isinstance(row.get(tag,False),bool),row['id']
+        if 'businessEntry' in row:
+            assert row['businessEntry'] in BUSINESS_ENTRY,row['id']
         if row.get('announced'): assert row['rounds'] and not row['rounds'][0][0],row['id']
         if 'destinations' in row: assert row.get('country') and all(row['destinations'])
         for field,options in (('roles',{'นักศึกษา','ผู้ประกอบการ','เอกชน','อาจารย์'}),
@@ -90,12 +99,16 @@ def initial_page(data,html):
         money=f'{g["cap"]:,} บาท' if g['cap'] else g.get('capText','ไม่ระบุ')
         sector=g.get('sector',org[2])
         place=(g['country']+' · ') if g.get('country') else ''
+        entry=BUSINESS_ENTRY.get(g.get('businessEntry'))
+        category='ธุรกิจ' if entry and g['type']=='นวัตกรรม' else g['type']
+        subtype=f'<small>{e(g["type"])}</small>' if category!=g['type'] else ''
+        requirement=f'<strong class="entry">{e(entry)}</strong>' if entry else ''
         nat=g['nat'] if g['nat']!='ไม่ระบุ' else 'ไม่ระบุสัญชาติ'
         return (f'<tr class="{g.get("kind","")}"><td><div class="grant"><span class="badge" data-org="{g["org"]}" style="color:{org[4]}">{e(org[3])}</span>'
                 f'<div><a class="title" target="_blank" rel="noopener noreferrer" href="{e(g["link"])}">{e(g["name"])}</a>'
                 f'<div class="meta">{e(place)}{e(org[0])} · {e(sector)}{year}</div></div></div></td>'
-                f'<td><span class="tag" data-type="{e(g["type"])}">{e(g["type"])}</span></td>'
-                f'<td>{e(g["forWhom"])}<small>{e(nat)}</small></td>'
+                f'<td><span class="tag" data-type="{e(category)}">{e(category)}</span>{subtype}</td>'
+                f'<td>{requirement}{e(g["forWhom"])}<small>{e(nat)}</small></td>'
                 f'<td><span class="amt">{e(money)}</span><small>{e(g["aid"])}</small></td>'
                 f'<td>{date_text}<small>{clock}</small></td><td></td></tr>')
     preview=''.join(static_row(*g) for g in sorted(active,key=lambda x:(x[0],x[1] or '23:59'))[:10])

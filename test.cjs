@@ -16,7 +16,7 @@ run(js);
 run("now='2026-12-12T11:30';refresh()");
 const fire=(dataset)=>events.click({target:{closest:s=>s==='button,a'?{dataset}:null},preventDefault(){}});
 assert.equal(el('chooser').open,true);
-assert.equal((el('goalList').innerHTML.match(/data-goal=/g)||[]).length,6);
+assert.equal((el('goalList').innerHTML.match(/data-goal=/g)||[]).length,7);
 assert.match(el('goalList').innerHTML,/ทุนสำหรับพัฒนาต้นแบบผลิตภัณฑ์\/บริการ/);
 fire({do:'skip'});
 assert.equal(el('chooser').open,false);
@@ -156,7 +156,7 @@ run("window.location.hash='#home?audience=constructor';loadView()");
 check("filters.audience",undefined);
 // Counts in the introduction and the directory use the same Bangkok clock.
 run("now='2026-12-14T08:00';window.location.hash='';loadView()");
-const goalTotals={domestic:56,overseas:86,research:27,prototype:2,market:2,other:11};
+const goalTotals={domestic:56,overseas:86,research:27,prototype:2,business:12,market:2,other:3};
 for(const [key,n] of Object.entries(goalTotals)){
  el('q').value='unrelated';
  fire({do:'choose'});
@@ -173,7 +173,35 @@ for(const [key,n] of Object.entries(goalTotals)){
  check("matching().length",n);
 }
 check("rows.every(g=>g.goals.length&&(!g.goals.includes('other')||g.goals.length===1))",true);
+check("matching().every(g=>!g.businessEntry&&g.type!=='ธุรกิจ'&&g.org!=='nia')",true);
+check("matching().some(g=>g.id==='depa-teacher-70')",true);
+fire({do:'choose'});fire({goal:'business'});
+check("window.location.hash",'#home?goal=business');
+check("matching().filter(g=>g.org==='nia').length",2);
+check("matching().filter(g=>g.org==='nia').every(g=>tag(g).includes('>ธุรกิจ</span><small>นวัตกรรม'))",true);
+check("extraKeys().includes('registration')",false);
+check("extraKeys().includes('who')",true);
 check("matching().some(g=>g.id==='depa-s2-70')",true);
+assert.match(el('filters').innerHTML,/data-key="registration"/);
+assert.match(el('body').innerHTML,/ต้องจดทะเบียนนิติบุคคล/);
+assert.match(el('body').innerHTML,/ยื่นได้ระหว่างจดทะเบียน/);
+check("filters.registration='registered';refresh();matching().length",5);
+check("window.location.hash",'#home?goal=business&registration=registered');
+check("loadView();matching().every(g=>g.businessEntry==='registered')",true);
+check("filters.org='nia';filters.nat='company';filters.type='ธุรกิจ';matching().length",2);
+check("filters.type='นวัตกรรม';filters.nat='shares';matching().length",2);
+check("$('q').value='NIA จดทะเบียนนิติบุคคล';matching().length",2);
+for(const id of ['nia-mandatory-70','nia-safe-70']){
+ fire({detail:id});
+ assert.match(el('content').innerHTML,/ต้องจดทะเบียนนิติบุคคล/);
+ assert.match(el('content').innerHTML,/หุ้นไทย ≥ 51%/);
+ el('dismiss').onclick();
+}
+check("window.location.hash='#home?goal=business&registration=forming';loadView();matching().map(g=>g.id).sort().join(',')",'depa-s2-70,depa-valley-70');
+check("filters.registration='individual';matching().length",5);
+check("matching().every(g=>g.org!=='nia')",true);
+check("window.location.hash='#home?goal=business&registration=constructor';loadView();matching().length",12);
+check("grantGoals({org:'nia',tracks:[],type:'การศึกษา'}).includes('business')",false);
 fire({do:'choose'});fire({goal:'market'});
 check("matching().some(g=>g.id==='ted-market-70')",true);
 check("matching().some(g=>g.id==='nia-mandatory-70')",false);

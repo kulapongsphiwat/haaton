@@ -225,6 +225,8 @@ nav{gap:.65rem;font-size:.875rem}.top{gap:.8rem}#saved{font-size:.875rem}
 [data-goal=overseas] .goalIcon{background:#e9f1ff;color:#295fa8}
 [data-goal=research] .goalIcon{background:#e7f6fc;color:#116f90}
 [data-goal=prototype] .goalIcon{background:#f2edff;color:#7741b3}
+[data-goal=business] .goalIcon{background:#e4f3f4;color:#14626d}
+.entry{display:block;color:#145f67;font-size:.9rem;line-height:1.45;font-weight:600;margin-bottom:3px}
 [data-goal=market] .goalIcon{background:#fff0da;color:#ac580d}
 [data-goal=other] .goalIcon{background:#ffece7;color:var(--deep)}
 .goalText{display:block;overflow-wrap:anywhere}
@@ -233,6 +235,15 @@ nav{gap:.65rem;font-size:.875rem}.top{gap:.8rem}#saved{font-size:.875rem}
 .goalFoot button{color:var(--deep);font-weight:650;padding:10px 19px;min-height:45px}
 @media(min-width:621px){
  [data-goal=prototype] .goalText{max-width:11.6em}
+ #goalList [data-goal=other]{grid-column:1/-1;min-height:64px;padding-block:10px}
+ [data-goal=other] .goalText{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px}
+ [data-goal=other] .goalText small{margin:0}
+}
+@media(min-width:621px) and (max-height:750px){
+ .goalHeader{padding-block:19px 16px}
+ #goalList{padding-top:16px;gap:9px}
+ #goalList button{min-height:76px;padding-block:10px}
+ .goalFoot{padding-block:5px 8px}
 }
 @media(max-width:700px){
  .flight{width:22%;top:33%;right:10%}

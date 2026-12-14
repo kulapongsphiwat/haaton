@@ -2597,6 +2597,7 @@
     },
     {
       "id": "ssru-income-69",
+      "businessEntry": "individual",
       "org": "ssru",
       "name": "ทุนสนับสนุนการสร้างรายได้",
       "type": "ธุรกิจ",
