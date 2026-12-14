@@ -1,5 +1,5 @@
 'use strict';
-const $=id=>document.getElementById(id), {org,rows,news=[],schools,directories=[],businessEntryLabels}=JSON.parse($('catalog').textContent);
+const $=id=>document.getElementById(id), {org,logoOrgs,rows,news=[],schools,directories=[],businessEntryLabels}=JSON.parse($('catalog').textContent);
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ic=(id,cls='')=>'<svg class="ic '+cls+'" aria-hidden="true"><use href="#'+id+'"/></svg>';
 const ext=(href,label,cls='link')=>'<a class="'+cls+'" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+label+'</a>';
@@ -174,7 +174,11 @@ function matching(ignoreStatus=false, scope=mode,skipAudience=false){
   return byDate(a,b)
  })
 }
-function badge(k){return '<span class="badge" aria-hidden="true" data-org="'+k+'" style="color:'+org[k][4]+'">'+esc(org[k][3])+'</span>'}
+const branded=new Set(logoOrgs);
+function badge(k){
+ if(branded.has(k))return '<span class="badge hasLogo" aria-hidden="true" data-org="'+k+'"></span>';
+ return '<span class="badge" aria-hidden="true" data-org="'+k+'" style="color:'+org[k][4]+'">'+esc(org[k][3])+'</span>'
+}
 function tag(g){
  const business=g.businessEntry&&(g.type==='นวัตกรรม'||filters.type==='ธุรกิจ');
  const label=mode==='research'?g.tracks.join(' / '):business?'ธุรกิจ':g.type;

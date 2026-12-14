@@ -1,5 +1,5 @@
 """สร้างเว็บหาทุนแบบไฟล์เดียวด้วย Python 3.9 ขึ้นไป"""
-import json,re,os
+import base64,json,re,os
 from datetime import date,time,datetime,timedelta,timezone
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -74,6 +74,30 @@ def validate(data):
             if clock: time.fromisoformat(clock[0])
             prev=end
     return len(ids)
+def logo_styles(data):
+    """Keep one embedded copy per organization across every view, including offline."""
+    logos=json.loads(read('logos.json'))
+    assert logos.keys()<=data['org'].keys()
+    rules=[]
+    for key,item in logos.items():
+        for field in ('page','asset'):
+            url=urlsplit(item[field])
+            assert url.scheme=='https' and url.hostname and not url.username,key
+        match=re.fullmatch(r'data:image/(png|webp|svg\+xml);base64,([A-Za-z0-9+/]+=*)',item['data'])
+        assert match,key
+        mime,encoded=match.groups()
+        raw=base64.b64decode(encoded,validate=True)
+        if mime=='png':
+            assert raw.startswith(b'\x89PNG\r\n\x1a\n'),key
+        elif mime=='webp':
+            assert raw[:4]==b'RIFF' and raw[8:12]==b'WEBP',key
+        else:
+            assert b'<svg ' in raw and b'</svg>' in raw,key
+            assert not re.search(rb'<(?:script|foreignObject|image)\b|\bon\w+\s*=|href\s*=|@import|url\((?!#)',raw,re.I),key
+        rules.append(f'.badge.hasLogo[data-org="{key}"]{{--logo:url("{item["data"]}")}}')
+    data['logoOrgs']=list(logos)
+    return '\n'.join(rules)
+
 def initial_page(data,html):
     """Readable first page and source links for readers with scripts disabled."""
     from html import escape as e
@@ -104,7 +128,11 @@ def initial_page(data,html):
         subtype=f'<small>{e(g["type"])}</small>' if category!=g['type'] else ''
         requirement=f'<strong class="entry">{e(entry)}</strong>' if entry else ''
         nat=g['nat'] if g['nat']!='ไม่ระบุ' else 'ไม่ระบุสัญชาติ'
-        return (f'<tr class="{g.get("kind","")}"><td><div class="grant"><span class="badge" data-org="{g["org"]}" style="color:{org[4]}">{e(org[3])}</span>'
+        key=g['org']
+        badge=(f'<span class="badge hasLogo" aria-hidden="true" data-org="{key}"></span>'
+               if key in data['logoOrgs'] else
+               f'<span class="badge" aria-hidden="true" data-org="{key}" style="color:{org[4]}">{e(org[3])}</span>')
+        return (f'<tr class="{g.get("kind","")}"><td><div class="grant">{badge}'
                 f'<div><a class="title" target="_blank" rel="noopener noreferrer" href="{e(g["link"])}">{e(g["name"])}</a>'
                 f'<div class="meta">{e(place)}{e(org[0])} · {e(sector)}{year}</div></div></div></td>'
                 f'<td><span class="tag" data-type="{e(category)}">{e(category)}</span>{subtype}</td>'
@@ -127,7 +155,8 @@ def build():
             if not any(safe(item['url'],u) for u in SOURCES.get(item['source'],[])):continue
             news.append({k:item[k] for k in ('title','url','source','seen')})
         data['news']=sorted(news,key=lambda x:x['seen'],reverse=True)[:40]
-    html=read('index.tpl').replace('/*STYLE*/',read('style.css')).replace('/*APP*/',read('app.js'))
+    style=read('style.css')+'\n'+logo_styles(data)
+    html=read('index.tpl').replace('/*STYLE*/',style).replace('/*APP*/',read('app.js'))
     html=html.replace('__DATA__',json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c'))
     html=initial_page(data,html)
     out=BASE/'dist'

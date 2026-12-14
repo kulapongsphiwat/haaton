@@ -282,6 +282,28 @@ el('portalQuery').value='สงขลานครินทร์';el('portalQuer
 assert.match(el('portalList').innerHTML,/psu.ac.th/);assert.doesNotMatch(el('portalList').innerHTML,/opec.go.th/);el('dismiss').onclick();
 check("now='2026-12-15T16:59';period(rows.find(g=>g.id==='tsu-sinplong-69')).state",'เปิดรับ');
 check("now='2026-12-15T17:00';period(rows.find(g=>g.id==='tsu-sinplong-69')).state",'ปิดรับแล้ว');
+// The initial table, filtered rows, details and directory share each embedded mark.
+const logos=JSON.parse(fs.readFileSync(__dirname+'/logos.json','utf8'));
+const badgeFor=key=>run('badge('+JSON.stringify(key)+')');
+assert.deepEqual(JSON.parse(catalog).logoOrgs,Object.keys(logos));
+for(const key of ['tsu','mbz','nia','kmitl','ku','epfl','kfupm','ted'])assert(logos[key],key);
+for(const [key,mark] of Object.entries(logos)){
+ assert.equal(badgeFor(key),'<span class="badge hasLogo" aria-hidden="true" data-org="'+key+'"></span>');
+ assert(html.includes('.badge.hasLogo[data-org="'+key+'"]{--logo:url("'+mark.data+'")}'),key);
+ assert.equal(html.split(mark.data).length,2,key);
+}
+const firstTable=html.match(/<tbody id="body">([\s\S]*?)<\/tbody>/)[1];
+for(const [markup,key] of firstTable.matchAll(/<span class="badge[^"]*"[^>]*data-org="([^"]+)"[^>]*>[^<]*<\/span>/g))
+ assert.equal(markup,badgeFor(key));
+const fallback=Object.keys(JSON.parse(catalog).org).find(k=>!logos[k]);
+if(fallback)assert.match(badgeFor(fallback),/^<span class="badge" .*?>[^<]+<\/span>$/);
+assert.doesNotMatch(html,/\.badge\[data-org=ted\]:after/);
+run("now='2026-12-14T08:00';selectView('all')");
+assert(el('body').innerHTML.includes(badgeFor('tsu')));
+fire({detail:'tsu-sinplong-69'});assert(el('content').innerHTML.includes(badgeFor('tsu')));
+el('dismiss').onclick();fire({do:'orgs'});
+for(const key of Object.keys(logos))assert(el('agencyList').innerHTML.includes(badgeFor(key)),key);
+el('dismiss').onclick();
 const ids=Array.from(html.matchAll(/\sid="([^"]+)"/g),x=>x[1]);
 assert.equal(ids.length,new Set(ids).size);
 for(const [,id] of js.matchAll(/\$\('([a-zA-Z]+)'\)/g)) assert(ids.includes(id)||js.includes('id="'+id+'"'),id);
