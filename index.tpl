@@ -2,7 +2,9 @@
 <html lang="th"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>หาทุน | ค้นหาทุนการศึกษา ทุนวิจัย ทุนพัฒนาต้นแบบ และทุนธุรกิจ</title>
-<meta name="description" content="เปรียบเทียบทุนในไทยและทุนต่างประเทศที่คนไทยสมัครได้ ดูคุณสมบัติ วงเงิน เงินสมทบ และวันปิดรับ พร้อมลิงก์ประกาศต้นทาง">
+<meta name="description" content="ค้นหาทุนในไทยและต่างประเทศฟรี ตรวจคุณสมบัติ วงเงิน เงินสมทบ และวันปิดรับ พร้อมลิงก์ประกาศต้นทาง">
+<meta name="author" content="Wirisr Kulapongsphiwat">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath fill='%23ef442e' d='M1 16L43 3 31 42 19 29 11 37 13 24 38 7 10 21Z'/%3E%3C/svg%3E">
 <style>/*STYLE*/</style>
@@ -78,7 +80,7 @@
 <button id="goalLaunch" data-do="choose" aria-haspopup="dialog" aria-controls="chooser" hidden><svg class="ic" aria-hidden="true"><use href="#grid"/></svg><span id="goalAction">เลือกประเภททุน</span></button></div>
 </div></section>
 <div class="wrap" id="listing">
-<noscript><style>nav,#saved,#mobile,#searchbar,.toolbar,.order,footer button{display:none!important}.tablebox tr{cursor:auto}</style><p style="padding-top:1rem">ตัวอย่าง 10 รายการแรก ณ วันที่ตรวจข้อมูล กดชื่อทุนเพื่ออ่านประกาศ เปิดไฟล์ในเบราว์เซอร์ที่รองรับ JavaScript เพื่อค้นหาและดูรายการทั้งหมด</p></noscript>
+<noscript><style>nav,#saved,#mobile,#searchbar,.toolbar,.order,.footExplore,.pages{display:none!important}.policy:target{display:block}.tablebox tr{cursor:auto}.footGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}</style><p style="padding-top:1rem">ตัวอย่าง 10 รายการแรก ณ วันที่ตรวจข้อมูล กดชื่อทุนเพื่ออ่านประกาศ เปิดไฟล์ในเบราว์เซอร์ที่รองรับ JavaScript เพื่อค้นหาและดูรายการทั้งหมด</p></noscript>
 <div id="updates" hidden></div>
 <div id="audiences" role="group" aria-label="ทุนตามกลุ่มผู้สมัคร" hidden></div>
 <div class="toolbar"><div id="filters"></div>
@@ -89,7 +91,85 @@
 <div class="tablebox"><table><thead><tr><th>ชื่อทุน / หน่วยงาน</th><th>ประเภททุน</th><th>ผู้สมัคร / สัญชาติ</th><th>วงเงินสูงสุด / สิทธิ์</th><th id="dateHead">ปิดรับสมัคร</th><th aria-label="บันทึกทุน"></th></tr></thead><tbody id="body"></tbody></table><div id="empty" hidden></div></div>
 <div id="related" hidden></div><div class="pages"><span id="range"></span><div id="pages"></div></div>
 </div></main>
-<footer><div class="wrap"><span>หาทุน · โปรดตรวจเงื่อนไขและวันปิดรับกับเจ้าของทุนก่อนสมัคร</span><div class="direct"><a href="#schools" data-mode="schools">ทุนโรงเรียนและอาชีวะ</a><a href="#corporate" data-mode="corporate">ทุนจากบริษัท</a><button data-do="portals">เว็บสถานศึกษา</button><button data-do="about">ที่มาของข้อมูล</button></div></div></footer>
+<footer>
+<div class="wrap">
+<div class="footGrid">
+  <div class="footIntro">
+    <a class="brand" href="#home" data-do="home" aria-label="กลับหน้าหลักหาทุน"><svg aria-hidden="true"><use href="#mark"/></svg>หาทุน</a>
+    <p>Haaton.com รวบรวมข้อมูลทุนเพื่อประโยชน์สาธารณะ ทุกคนค้นหาและเปรียบเทียบทุนได้ฟรี</p>
+    <p>เราไม่ได้ให้ทุนหรือรับสมัคร โปรดตรวจเงื่อนไขและวันปิดรับจากประกาศล่าสุดของเจ้าของทุนก่อนสมัคร</p>
+  </div>
+  <div class="footExplore">
+    <h2>ค้นหาเพิ่มเติม</h2>
+    <a href="#schools" data-mode="schools">ทุนโรงเรียนและอาชีวะ</a>
+    <a href="#corporate" data-mode="corporate">ทุนจากบริษัท</a>
+    <button data-do="portals">เว็บสถานศึกษา</button>
+  </div>
+  <div class="footContact">
+    <h2>แจ้งแก้ไขหรือเสนอทุนใหม่</h2>
+    <p>พบข้อมูลผิดพลาด ลิงก์เสีย หรืออยากให้เพิ่มทุนไหน ส่งชื่อทุน ลิงก์ประกาศต้นทาง และรายละเอียดทางอีเมลได้เลย</p>
+    <a class="contactMail" href="mailto:me@wirisr.com"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>ส่งอีเมลถึงผู้จัดทำ</a>
+  </div>
+</div>
+<div class="footBase">
+  <div class="credits" lang="en"><span>Made by <strong>Wirisr Kulapongsphiwat</strong> (<a href="mailto:me@wirisr.com">me@wirisr.com</a>)</span><span>© 2026 Haaton.com. All rights reserved.</span></div>
+  <div class="footLinks" role="navigation" aria-label="เกี่ยวกับเว็บไซต์">
+    <a href="#about" data-policy="about">ที่มาของข้อมูล</a>
+    <a href="#disclaimer" data-policy="disclaimer">ข้อสงวนสิทธิ์</a>
+    <a href="#privacy" data-policy="privacy">นโยบายความเป็นส่วนตัว</a>
+    <a href="#copyright" data-policy="copyright">ลิขสิทธิ์</a>
+  </div>
+</div>
+<article class="policy" id="about">
+  <h2>ที่มาของข้อมูลและวิธีอ่านตาราง</h2>
+  <div class="policyText">
+    <p>หาทุนรวบรวมประกาศจากผู้ให้ทุน มหาวิทยาลัย สถานศึกษา หน่วยงานภาครัฐ บริษัท และมูลนิธิ กดชื่อทุนเพื่ออ่านเงื่อนไขและวันที่ตรวจข้อมูล กดชื่อหน่วยงานเพื่อเปิดประกาศต้นทางหรือเว็บไซต์สำรองที่ระบุไว้</p>
+    <h3>จำนวนรายการและสถานะ</h3>
+    <p>แต่ละช่องทางยื่นนับเป็นหนึ่งรายการ ทุนเดียวกันอาจมีหลายวันปิดรับตามสถานศึกษา หมวดทุนอาจซ้อนกันได้ ส่วน “แหล่งติดตาม” และ “รอตรวจสอบ” ยังไม่ยืนยันว่าเปิดรับ</p>
+    <h3>วันสมัครและเวลา</h3>
+    <p>ระบบคำนวณสถานะจากกำหนดที่บันทึกไว้ เวลาในตารางเป็นเวลาไทย (UTC+7) หากไม่มีเวลา ระบบจะแสดงรายการถึงสิ้นวันตามวันที่ระบุ ซึ่งอาจต่างจากเวลาปิดจริง ควรตรวจเขตเวลา วันสมัครเรียน วันเสนอชื่อ และวันยื่นทุนแยกกัน</p>
+    <h3>คุณสมบัติและวงเงิน</h3>
+    <p>ตรวจสัญชาติ สถานะการจดทะเบียน และสัดส่วนผู้ถือหุ้นกับเจ้าของทุน “ไม่ระบุสัญชาติ” ไม่ได้แปลว่ารับทุกสัญชาติ วงเงินสูงสุดอาจเป็นค่าใช้จ่ายที่เบิกได้หรือค่าเล่าเรียนที่ยกเว้น ทุนต่างประเทศแสดงตามสกุลเงินที่ประกาศ</p>
+  </div>
+</article>
+<article class="policy" id="disclaimer">
+  <h2>ข้อสงวนสิทธิ์</h2>
+  <div class="policyText">
+    <p>Haaton.com เป็นเว็บไซต์อิสระที่รวบรวมข้อมูลสำหรับทุกคนที่กำลังหาทุน จัดทำเพื่อประโยชน์สาธารณะ ใช้งานฟรี เราไม่ได้เป็นตัวแทนของผู้ให้ทุน ไม่รับใบสมัคร ไม่เรียกเก็บเงิน และไม่มีส่วนในการคัดเลือก</p>
+    <h3>ให้ยึดประกาศทางการเป็นหลัก</h3>
+    <p>ข้อมูลสรุปอาจคลาดเคลื่อนหรือไม่ครบถ้วน ผู้ให้ทุนอาจเปลี่ยนเงื่อนไข วงเงิน หรือปิดรับก่อนกำหนด หาทุนไม่รับรองสิทธิ์สมัครหรือผลการพิจารณา หากข้อมูลต่างกัน ให้ยึดประกาศล่าสุดของผู้ให้ทุน</p>
+    <h3>ก่อนส่งข้อมูลหรือชำระเงิน</h3>
+    <p>ลิงก์ภายนอกอยู่ภายใต้การดูแลของแต่ละเว็บไซต์ ตรวจสอบที่อยู่เว็บไซต์และช่องทางรับสมัครกับเจ้าของทุนโดยตรงก่อนส่งเอกสารหรือชำระค่าธรรมเนียม อย่าส่งใบสมัครหรือข้อมูลการเงินมาที่หาทุน</p>
+    <p>หากพบข้อผิดพลาด ลิงก์เสีย หรือมีทุนที่อยากให้เพิ่ม กรุณาแจ้งชื่อทุนและลิงก์ต้นทางที่ <a href="mailto:me@wirisr.com">me@wirisr.com</a></p>
+  </div>
+</article>
+<article class="policy" id="privacy">
+  <h2>นโยบายความเป็นส่วนตัว</h2>
+  <div class="policyText">
+    <p class="effective">ปรับปรุงเมื่อ 14 ธันวาคม 2569</p>
+    <p>ผู้ดูแล Haaton.com คือ Wirisr Kulapongsphiwat คุณค้นหาทุนได้โดยไม่ต้องสมัครสมาชิก เว็บไซต์ประมวลผลคำค้นในเบราว์เซอร์และไม่ได้ติดตั้งเครื่องมือติดตามเพื่อโฆษณา</p>
+    <h3>ข้อมูลในเบราว์เซอร์</h3>
+    <p>เมื่อกดบันทึกทุน เบราว์เซอร์จะเก็บรหัสทุนไว้ในอุปกรณ์นี้ (localStorage) จนกว่าจะยกเลิกบันทึกหรือล้างข้อมูลเว็บไซต์ ส่วนการปิดหน้าต่างเลือกประเภททุนจะจำไว้เฉพาะเซสชันของแท็บ (sessionStorage) หากใช้อุปกรณ์ร่วมกัน ผู้อื่นในโปรไฟล์เดียวกันอาจเห็นทุนที่บันทึกไว้</p>
+    <p>ลิงก์ที่คุณแชร์อาจมีตัวกรอง เช่น ประเทศหรือกลุ่มผู้สมัคร โปรดตรวจลิงก์ก่อนแชร์ เมื่อเปิดเว็บภายนอก ให้ตรวจนโยบายของเว็บไซต์ปลายทางด้วย</p>
+    <h3>การให้บริการและคุกกี้</h3>
+    <p>ผู้ให้บริการโฮสติ้งและความปลอดภัยอาจประมวลผลที่อยู่ IP ข้อมูลเบราว์เซอร์ และเวลาเข้าชมเพื่อให้เว็บทำงานและป้องกันการใช้งานผิดปกติ ข้อมูลอาจถูกประมวลผลในต่างประเทศตามนโยบายของผู้ให้บริการ</p>
+    <p>Cloudflare อาจใช้คุกกี้ความปลอดภัย เช่น <code>__cf_bm</code> ซึ่งหมดอายุเมื่อไม่มีการใช้งานต่อเนื่อง 30 นาที คุณจัดการคุกกี้ได้ในการตั้งค่าเบราว์เซอร์ การปิดกั้นอาจกระทบการเข้าใช้เว็บ อ่าน <a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/" target="_blank" rel="noopener noreferrer">ข้อมูลคุกกี้</a> และ <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">นโยบายของ Cloudflare</a></p>
+    <h3>เมื่อคุณส่งอีเมล</h3>
+    <p>การติดต่อเป็นไปโดยสมัครใจ ผู้ดูแลใช้ที่อยู่อีเมล ชื่อที่แสดง และข้อความผ่านผู้ให้บริการอีเมลเพื่อรับเรื่อง ตรวจสอบ และตอบกลับ โดยเก็บข้อมูลเท่าที่จำเป็นต่อการติดตามเรื่อง กรุณาส่งเฉพาะข้อมูลประกาศสาธารณะ ไม่ต้องแนบบัตรประชาชน ใบสมัคร หรือข้อมูลส่วนตัวของผู้อื่น</p>
+    <h3>ติดต่อและใช้สิทธิ</h3>
+    <p>หากมีคำถาม หรือต้องการขอเข้าถึง แก้ไข ลบ จำกัดการใช้ หรือคัดค้านการใช้ข้อมูลตามสิทธิที่กฎหมายกำหนด ติดต่อผู้ดูแลที่ <a href="mailto:me@wirisr.com">me@wirisr.com</a> คุณสามารถร้องเรียนต่อสำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคลได้</p>
+  </div>
+</article>
+<article class="policy" id="copyright">
+  <h2>ลิขสิทธิ์และการใช้ข้อมูล</h2>
+  <div class="policyText">
+    <p>© 2026 Haaton.com จัดทำโดย Wirisr Kulapongsphiwat สงวนลิขสิทธิ์ในงานออกแบบและเนื้อหาที่ผู้จัดทำสร้างขึ้นเอง</p>
+    <p>ประกาศ เอกสาร ชื่อ ตราสัญลักษณ์ และเครื่องหมายการค้าของบุคคลอื่นเป็นของเจ้าของสิทธิ์แต่ละราย การแสดงชื่อและตรามีไว้เพื่อระบุแหล่งข้อมูลเท่านั้น ไม่ได้หมายความว่าหน่วยงานนั้นเป็นผู้สนับสนุนหรือรับรองเว็บไซต์</p>
+    <p>คุณแชร์ลิงก์หาทุนและประกาศต้นทางได้ หากต้องการนำเนื้อหาหรือโลโก้ไปใช้ โปรดตรวจเงื่อนไขกับเจ้าของสิทธิ์ หากต้องการให้แก้ไขหรือนำเนื้อหาออก โปรดส่งลิงก์และรายละเอียดที่ <a href="mailto:me@wirisr.com">me@wirisr.com</a></p>
+  </div>
+</article>
+</div>
+</footer>
 <dialog id="chooser" aria-labelledby="goalTitle">
 <button class="goalClose" data-do="skip" aria-label="ปิดหน้าต่างเลือกทุน"><svg class="ic" aria-hidden="true"><use href="#close"/></svg></button>
 <div class="goalHeader">

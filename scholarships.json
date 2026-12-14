@@ -1960,20 +1960,20 @@
         "บุคคลทั่วไป"
       ],
       "forWhom": "ผู้สมัครตรี ประกาศนียบัตรบัณฑิต หรือโท",
-      "nat": "ไทยอยู่ในกลุ่มที่รับ",
-      "basis": "ทุนอาเซียนที่ระบุชื่อประเทศไทย",
+      "nat": "รอบเดิมรับผู้สมัครไทย",
+      "basis": "รอบปี 2569 ระบุประเทศไทย เงื่อนไขและวงเงินเป็นข้อมูลรอบเดิม",
       "cap": null,
       "capText": "สูงสุด 10,000 NZD",
-      "aid": "ลดค่าเรียนภาคบังคับตามระเบียบ",
+      "aid": "วงเงินรอบเดิมสำหรับค่าเรียนภาคบังคับ",
       "purpose": "ทุน ASEAN High Achievers สำหรับผู้สมัครตรี ประกาศนียบัตรบัณฑิต หรือโท ที่นิวซีแลนด์ • สูงสุด 10,000 NZD · ลดค่าเรียนภาคบังคับตามระเบียบ",
       "eligibility": "ผู้สมัครใหม่ต้องมีผลตอบรับแบบมีหรือไม่มีเงื่อนไข ตรวจเกณฑ์เรียนเต็มเวลาและการถือทุนร่วมก่อนยื่น",
-      "link": "https://www.auckland.ac.nz/assets/study/scholarships-and-funding/find-a-scholarship-or-award/regulations/university-of-auckland-asean-high-achievers-scholarship.pdf",
-      "checked": "2026-12-13",
+      "link": "https://international.auckland.ac.nz/study/scholarships",
+      "checked": "2026-12-14",
       "year": null,
       "rounds": [],
       "keywords": "New Zealand Auckland ASEAN University of Auckland",
       "kind": "source_only",
-      "reason": "กำหนดรับสมัครในระเบียบปี 2569 ผ่านแล้ว"
+      "reason": "ระเบียบปี 2569 ถูกนำออกจากเว็บไซต์ ยังไม่พบประกาศรอบใหม่ของทุน ASEAN High Achievers"
     },
     {
       "id": "intl-adb",

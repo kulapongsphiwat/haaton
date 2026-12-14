@@ -294,7 +294,7 @@
       "ภาครัฐ",
       "LPRU",
       "#397844",
-      "https://dsa.lpru.ac.th/activity/index.php?id=1139&module=news&op=detail"
+      "https://www.itech.lpru.ac.th/?p=18271"
     ],
     "rmutl": [
       "มทร.ล้านนา",
@@ -382,7 +382,7 @@
       "ภาครัฐ",
       "SU",
       "#197368",
-      "https://www.graduate.su.ac.th/filedownload?5="
+      "https://graduate.su.ac.th/filedownload?5="
     ],
     "msu": [
       "ม.มหาสารคาม",
@@ -406,7 +406,7 @@
       "ภาครัฐ",
       "MJU",
       "#2a634b",
-      "https://grad.mju.ac.th/detail_scholarship.php?id_scholarship=28%3Flang%3Dth"
+      "https://www.mju.ac.th/th/"
     ],
     "npu": [
       "ม.นครพนม",
@@ -1971,7 +1971,9 @@
       "keywords": "TISCO ประถม ป.5 มัธยม ปวช. ปวส.",
       "evidence": "https://www2.rbru.ac.th/news/171080",
       "note": "วันปิดรับของมูลนิธิ สถานศึกษาอาจกำหนดส่งเร็วกว่านี้ ควรติดต่อครูหรือฝ่ายทุนของสถานศึกษาก่อน",
-      "corporate": true
+      "corporate": true,
+      "dueFor": "สถานศึกษาส่งถึงมูลนิธิ",
+      "earlyClose": "สถานศึกษาอาจปิดรับก่อน"
     },
     {
       "id": "tisco-70-sru",
@@ -2741,7 +2743,7 @@
           "16:30"
         ]
       ],
-      "link": "https://dsa.lpru.ac.th/activity/index.php?id=1139&module=news&op=detail",
+      "link": "https://www.itech.lpru.ac.th/?p=18271",
       "purpose": "ทุนทิสโก้ มรภ.ลำปาง ปีการศึกษา 2570",
       "eligibility": "ตรวจเกณฑ์แต่ละประเภทในเอกสารแนบท้ายและยื่นใบสมัครด้วยตนเองที่ห้องแนะแนว กองพัฒนานักศึกษา ในวันราชการ 08.30–16.30 น.",
       "checked": "2026-12-14",
@@ -2782,7 +2784,8 @@
       "unit": "มทร.ล้านนา ตาก ประชาสัมพันธ์",
       "sponsor": "กองทุนเพื่อความเสมอภาคทางการศึกษา (กสศ.)",
       "note": "อาจปิดก่อนกำหนด สมัครตามประกาศของ กสศ. สาขาและสถานศึกษาต้องเข้าเกณฑ์",
-      "apply": "https://www.eef.or.th/notice/true-potential-scholarship-11-26-2/"
+      "apply": "https://www.eef.or.th/notice/true-potential-scholarship-11-26-2/",
+      "earlyClose": "อาจปิดก่อนกำหนด"
     },
     {
       "id": "psu-fis-merit-70",
@@ -2900,7 +2903,8 @@
       "level": "ทอ",
       "destination": "หลายประเทศ",
       "unit": "กองวิเทศสัมพันธ์",
-      "note": "รับถึง 30 ก.ย. 2570 หรือจนกว่างบหมด ตรวจวงเงินตามตารางประเทศและระยะเวลาของมหาวิทยาลัย"
+      "note": "รับถึง 30 ก.ย. 2570 หรือจนกว่างบหมด ตรวจวงเงินตามตารางประเทศและระยะเวลาของมหาวิทยาลัย",
+      "earlyClose": "ปิดเมื่องบหมด"
     },
     {
       "id": "mu-aun-acts-70",
@@ -2928,7 +2932,8 @@
       "level": "ตทอ",
       "destination": "หลายประเทศ",
       "unit": "กองวิเทศสัมพันธ์",
-      "note": "รอบแรก 31 ต.ค. 2569 ผ่านไปแล้ว รอบสองสำหรับภาคเรียน 1/2570 ให้ส่วนงานส่งเอกสารถึงมหาวิทยาลัยภายในวันปิดรับ"
+      "note": "รอบแรก 31 ต.ค. 2569 ผ่านไปแล้ว รอบสองสำหรับภาคเรียน 1/2570 ให้ส่วนงานส่งเอกสารถึงมหาวิทยาลัยภายในวันปิดรับ",
+      "dueFor": "ส่วนงานส่งถึงมหาวิทยาลัย"
     },
     {
       "id": "mu-teach-grad66",
@@ -3282,7 +3287,7 @@
       "aid": "ตรวจวงเงินจากประกาศ 2570",
       "rounds": [],
       "kind": "recheck",
-      "link": "https://www.graduate.su.ac.th/filedownload?5=",
+      "link": "https://graduate.su.ac.th/filedownload?5=",
       "purpose": "ทุนโบราณคดีทัศนาจร ปีงบประมาณ 2570",
       "eligibility": "ตรวจสาขาที่รับ คุณสมบัติและกำหนดการในประกาศทุนโบราณคดีทัศนาจรของงานบัณฑิตศึกษา ประจำปีงบประมาณ พ.ศ. 2570",
       "checked": "2026-12-14",
@@ -3337,14 +3342,17 @@
           "2026-12-18"
         ]
       ],
-      "link": "https://grad.mju.ac.th/detail_scholarship.php?id_scholarship=28%3Flang%3Dth",
+      "link": "https://grad.mju.ac.th/detail_scholarship.php?id_scholarship=28",
       "purpose": "ทุนเรียนดีบัณฑิตศึกษา ป.โท ปีการศึกษา 2569",
       "eligibility": "จบปริญญาตรีจาก ม.แม่โจ้ GPA ≥ 3.25 และเรียนปริญญาโทแผน 1.1 หรือ 1.2 ในมหาวิทยาลัยแม่โจ้ รหัส 69 ทุกหลักสูตร",
       "checked": "2026-12-14",
       "year": 2569,
       "level": "ท",
       "unit": "ฝ่ายบัณฑิตศึกษา",
-      "note": "ส่งใบสมัครพร้อมหลักฐานที่ฝ่ายบัณฑิตศึกษา ชั้น 1 อาคารเทพศาสตร์สถิตย์ ภายในวันปิดรับ"
+      "note": "ส่งใบสมัครพร้อมหลักฐานที่ฝ่ายบัณฑิตศึกษา ชั้น 1 อาคารเทพศาสตร์สถิตย์ ภายในวันปิดรับ",
+      "sourceNotice": "หน้าเว็บฝ่ายบัณฑิตศึกษาขัดข้องเมื่อ 14 ธ.ค. 2569 โปรดตรวจสอบกับฝ่ายบัณฑิตศึกษา ม.แม่โจ้ ก่อนยื่นเอกสาร",
+      "evidence": "https://www.mju.ac.th/th/",
+      "evidenceLabel": "เว็บไซต์หลักมหาวิทยาลัยแม่โจ้"
     },
     {
       "id": "mju-merit-phd-69",
@@ -3364,14 +3372,17 @@
           "2026-12-18"
         ]
       ],
-      "link": "https://grad.mju.ac.th/detail_scholarship.php?id_scholarship=28%3Flang%3Dth",
+      "link": "https://grad.mju.ac.th/detail_scholarship.php?id_scholarship=28",
       "purpose": "ทุนเรียนดีบัณฑิตศึกษา ป.เอก ปีการศึกษา 2569",
       "eligibility": "ปริญญาตรีจากสถาบันใดก็ได้ GPA ≥ 3.25 จบ ป.โท จาก ม.แม่โจ้ มีบทความฉบับเต็มในฐานที่กำหนดอย่างน้อย 1 เรื่อง และเรียน ป.เอก แผน 1.1 หรือ 2.1 รหัส 69",
       "checked": "2026-12-14",
       "year": 2569,
       "level": "อ",
       "unit": "ฝ่ายบัณฑิตศึกษา",
-      "note": "ส่งใบสมัครพร้อมหลักฐานที่ฝ่ายบัณฑิตศึกษา ชั้น 1 อาคารเทพศาสตร์สถิตย์ ภายในวันปิดรับ"
+      "note": "ส่งใบสมัครพร้อมหลักฐานที่ฝ่ายบัณฑิตศึกษา ชั้น 1 อาคารเทพศาสตร์สถิตย์ ภายในวันปิดรับ",
+      "sourceNotice": "หน้าเว็บฝ่ายบัณฑิตศึกษาขัดข้องเมื่อ 14 ธ.ค. 2569 โปรดตรวจสอบกับฝ่ายบัณฑิตศึกษา ม.แม่โจ้ ก่อนยื่นเอกสาร",
+      "evidence": "https://www.mju.ac.th/th/",
+      "evidenceLabel": "เว็บไซต์หลักมหาวิทยาลัยแม่โจ้"
     },
     {
       "id": "hu-work-learn-70",
@@ -4004,7 +4015,7 @@
       "aid": "ที่พัก ประกัน และค่าเดินทางตามเกณฑ์",
       "purpose": "ทุนพัฒนานานาชาติ TaiwanICDF สำหรับชาวไทยสมัคร ป.โท–เอก หลักสูตรที่ร่วมโครงการ ที่ไต้หวัน สนับสนุนค่าเรียนและค่าครองชีพ และที่พัก ประกัน และค่าเดินทางตามเกณฑ์",
       "eligibility": "ยื่นทั้งระบบ TaiwanICDF และมหาวิทยาลัยที่เลือกภายในกำหนดของแต่ละแห่ง ตรวจขั้นตอนส่งเอกสารกับสำนักงานไต้หวันในไทย ทุน ป.ตรี มีข้อจำกัดประเทศเพิ่มเติม จึงแสดงเฉพาะบัณฑิตศึกษา",
-      "link": "https://www.icdf.org.tw/wSite/DownloadFile?file=f1796031001236.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v1.pdf&type=attach#page=3",
+      "link": "https://www.icdf.org.tw/wSite/DownloadFile?file=f1796733711062.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf&type=attach#page=3",
       "checked": "2026-12-14",
       "year": 2570,
       "rounds": [
@@ -4016,7 +4027,8 @@
       "keywords": "Taiwan Taiwan International Cooperation and Development Fund",
       "dueFor": "ยื่น TaiwanICDF",
       "local": "15 มี.ค. 2570 ตามประกาศของสถาบัน ไม่ระบุเวลาปิด ควรยื่นล่วงหน้า",
-      "note": "บางหลักสูตรปิดรับก่อนวันปิดของกองทุน"
+      "note": "บางหลักสูตรปิดรับก่อนวันปิดของกองทุน",
+      "earlyClose": "บางหลักสูตรปิดรับก่อน"
     },
     {
       "id": "intl-ntutw-degree",
@@ -4268,7 +4280,8 @@
       "pdf": "https://admissions.hku.hk/apply/international-qualifications",
       "dueFor": "ปิดระบบสมัครเรียน",
       "local": "25 ส.ค. 2570 12.00 น. เวลาฮ่องกง",
-      "note": "รอบแรกผ่านไปแล้ว ปัจจุบันพิจารณาตามลำดับและที่นั่งที่เหลือ คณะอาจมีกำหนดเร็วกว่า ควรสอบถามโควตาทุนก่อนยื่น"
+      "note": "รอบแรกผ่านไปแล้ว ปัจจุบันพิจารณาตามลำดับและที่นั่งที่เหลือ คณะอาจมีกำหนดเร็วกว่า ควรสอบถามโควตาทุนก่อนยื่น",
+      "earlyClose": "บางคณะอาจปิดรับก่อน"
     },
     {
       "id": "intl-apu-tha",
@@ -4291,7 +4304,7 @@
       "aid": "พิจารณาจากใบสมัครทุนพร้อมสมัครเรียน",
       "purpose": "ลดภาระค่าเล่าเรียนสำหรับนักศึกษาปริญญาตรีนานาชาติที่สมัครเข้าเรียนในญี่ปุ่นจากประเทศไทย",
       "eligibility": "สมัครเข้าเรียนเดือนกันยายน 2570 ตามรอบ THAFA ที่ใช้ถิ่นพำนักเป็นเกณฑ์ เลือกขอทุนและแนบเรียงความตามคู่มือ ทุนครอบคลุมเฉพาะค่าเรียน ไม่รวมค่าครองชีพ",
-      "link": "https://admissions.apu.ac.jp/resource/ln/dd39749fe87ff7fdda140e9e8887e31f65a8494f/ApplicationHandbook_UG_ENG_27_2.pdf#page=13",
+      "link": "https://s3-ap-northeast-1.amazonaws.com/apumate-doc/international/ApplicationHandbook_UG_ENG_27_5_revised_linked%20%281%29.pdf#page=13",
       "checked": "2026-12-14",
       "year": 2570,
       "rounds": [
@@ -4307,7 +4320,7 @@
         ]
       ],
       "keywords": "Japan Japanese Ritsumeikan Asia Pacific University",
-      "pdf": "https://admissions.apu.ac.jp/resource/ln/dd39749fe87ff7fdda140e9e8887e31f65a8494f/ApplicationHandbook_UG_ENG_27_2.pdf#page=30",
+      "pdf": "https://s3-ap-northeast-1.amazonaws.com/apumate-doc/international/ApplicationHandbook_UG_ENG_27_5_revised_linked%20%281%29.pdf#page=30",
       "dueFor": "สมัครเรียนพร้อมทุน",
       "local": "20 ม.ค. 2570 23.59 น. เวลาญี่ปุ่น รอบแรก 20 ม.ค. และรอบสอง 3 มี.ค. 2570"
     },
@@ -5397,7 +5410,7 @@
       "year": null,
       "rounds": [],
       "keywords": "México Mexico SECIHTI Becas Nacionales SNP ปริญญาโท ปริญญาเอก",
-      "evidence": "https://secihti.mx/wp-content/uploads/2026/02/CBNP_2026-20260223T161510.pdf",
+      "evidence": "https://www.secihti.mx/wp-content/uploads/2026/02/CBNP_2026-20260703T190250.pdf",
       "kind": "source_only",
       "reason": "ยังไม่ยืนยันกำหนดรับสมัครรอบใหม่ โปรดตรวจสอบกับผู้ให้ทุน"
     },
@@ -5563,7 +5576,7 @@
       "aid": "ปีละ 45,000 CAD สูงสุด 4 ปี",
       "purpose": "ทุนผู้นำ President’s International Scholarship of Excellence สำหรับนักเรียนมัธยมสมัคร ป.ตรี ที่แคนาดา • สูงสุด 180,000 CAD ปีละ 45,000 CAD สูงสุด 4 ปี",
       "eligibility": "ผลการเรียนระดับ A หรือเทียบเท่า มีผลงานผู้นำและกิจกรรมนอกห้องเรียน ต้องสมัครเรียนล่วงหน้าเพื่อรับเลขอ้างอิงและเตรียมผู้เสนอชื่อ ใช้เวลาออกเลขประมาณ 4–5 วันทำการ",
-      "link": "https://www.futurestudents.yorku.ca/pise",
+      "link": "https://futurestudents.yorku.ca/pise",
       "checked": "2026-12-14",
       "year": 2570,
       "rounds": [
@@ -5922,7 +5935,8 @@
       "local": "30 เม.ย. 2570 เวลา 17.00 น. ลิสบอน",
       "dueFor": "สมัครเรียนและระบุขอทุน",
       "evidence": "https://www.novasbe.unl.pt/en/programs/apply/masters/eligibility?category=8",
-      "note": "ทยอยพิจารณา ทุนอาจหมดก่อนวันสิ้นสุดรอบสมัครเรียน"
+      "note": "ทยอยพิจารณา ทุนอาจหมดก่อนวันสิ้นสุดรอบสมัครเรียน",
+      "earlyClose": "ทุนอาจหมดก่อนกำหนด"
     },
     {
       "id": "intl-sseriga",
@@ -6080,7 +6094,7 @@
       "aid": "รอบอ้างอิง 5 ทุน",
       "purpose": "ทุนยกเว้นค่าเรียนปริญญาโท ม.วิลนีอุส สำหรับผู้สมัคร ป.โท เต็มเวลา นอก EU และ EEA ที่ลิทัวเนีย • ค่าเรียน 100% รอบอ้างอิง 5 ทุน",
       "eligibility": "เลือกหลักสูตรภาษาอังกฤษหรือรัสเซีย ระบุขอทุนในระบบสมัครเรียน ต้องชำระค่าสมัครและสำรองค่าเรียนปีแรก ตรวจวิธีคืนเงินกับมหาวิทยาลัย",
-      "link": "https://www.vu.lt/en/students/services-for-students/finance/tuition-fee-waiver-for-full-time-master-degree-studies",
+      "link": "https://www.vu.lt/en/students/scholarships-and-funding/tuition-fee-waiver-for-full-time-master-degree-studies",
       "checked": "2026-12-14",
       "year": null,
       "rounds": [],
@@ -6514,7 +6528,7 @@
       "aid": "ส่วนราชการ 50 ภูมิภาค 1 วิทยาศาสตร์และเทคโนโลยี 81",
       "purpose": "ทุนรัฐบาลระดับปริญญา ประจำปี 2570 • สำนักงาน ก.พ.",
       "eligibility": "ตรวจวุฒิ อายุ สาขา และประเทศที่แต่ละหน่วยกำหนด มีเงื่อนไขบรรจุหรือชดใช้ทุนต่างกันตามแผน เลือกแผนที่ตรงกับตนเองในประกาศ",
-      "link": "https://www.ocsc.go.th/scholarships/degree-scholarships/",
+      "link": "https://www.ocsc.go.th/?post_type=news&p=123776",
       "checked": "2026-12-14",
       "year": 2570,
       "rounds": [
@@ -6529,9 +6543,10 @@
       "funding": "หลายรูปแบบ",
       "dueFor": "สมัครทุน",
       "local": "29 ธ.ค. 2569 เวลาไทย ตรวจเวลาปิดและการชำระเงินแยกกัน",
-      "pdf": "https://postgrads.mfu.ac.th/%E0%B8%AA%E0%B8%B3%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B8%87%E0%B8%B2%E0%B8%99-%E0%B8%81-%E0%B8%9E-%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84-4/",
       "apply": "https://scholar.ocsc.go.th/",
-      "keywords": "กพ อว OCSC วิทยาศาสตร์ ทุนรัฐบาล"
+      "keywords": "กพ อว OCSC วิทยาศาสตร์ ทุนรัฐบาล",
+      "evidence": "https://postgrads.mfu.ac.th/%E0%B8%AA%E0%B8%B3%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B8%87%E0%B8%B2%E0%B8%99-%E0%B8%81-%E0%B8%9E-%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84-4/",
+      "evidenceLabel": "ประกาศจากมหาวิทยาลัยแม่ฟ้าหลวง"
     },
     {
       "id": "wd-waw",
@@ -7078,8 +7093,10 @@
       "kind": "source_only",
       "reason": "รอบเข้าเรียนปี 2570 เปิดรับตั้งแต่ปีก่อน รอประกาศรอบใหม่",
       "sector": "ภาครัฐ",
-      "pdf": "https://www.moe.gov.sg/financial-matters/awards-scholarships/asean-scholarships/thailand",
-      "keywords": "ASEAN Scholarship Thailand Singapore"
+      "pdf": "https://bic.moe.go.th/wp-content/uploads/2026/06/THA.pdf",
+      "keywords": "ASEAN Scholarship Thailand Singapore",
+      "evidence": "https://www.moe.gov.sg/financial-matters/awards-scholarships/asean-scholarship/thailand",
+      "evidenceLabel": "เงื่อนไขสำหรับนักเรียนไทยจากกระทรวงศึกษาธิการสิงคโปร์"
     },
     {
       "id": "wd-uiid",
@@ -7724,7 +7741,7 @@
       "aid": "เฉพาะหลักสูตรที่กำหนด",
       "purpose": "ทุน 1 อำเภอ 2 ทุน ภาคเหนือตอนล่าง • มหาวิทยาลัยราชภัฏพิบูลสงคราม",
       "eligibility": "ผู้สมัครจากกำแพงเพชร ตาก นครสวรรค์ พิจิตร พิษณุโลก เพชรบูรณ์ สุโขทัย อุตรดิตถ์ หรืออุทัยธานี ตรวจเกณฑ์พื้นที่และสาขากับมหาวิทยาลัย",
-      "link": "https://psru.ac.th/index.php/2026/10/26/onedistricttwoscholarships2027/",
+      "link": "https://reg.psru.ac.th/reg2027/home.php",
       "checked": "2026-12-14",
       "year": 2570,
       "rounds": [
@@ -8323,5 +8340,9 @@
       "ม.การกีฬาแห่งชาติ กรุงเทพฯ",
       "https://www.tnsubkk.ac.th/scholarship/"
     ]
-  ]
+  ],
+  "directoryIssues": {
+    "https://www.cpu.ac.th/?page_id=3152": "เว็บไซต์ขัดข้องเมื่อตรวจ 14 ธ.ค. 2569",
+    "https://ras.cpu.ac.th/list.php?type=grant": "เว็บไซต์ขัดข้องเมื่อตรวจ 14 ธ.ค. 2569"
+  }
 }

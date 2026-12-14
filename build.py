@@ -21,6 +21,8 @@ def directory():
         data['rows'].extend(new['rows'])
         data['schools'].extend(new.get('schools',[]))
         data.setdefault('directories',[]).extend(new.get('directories',[]))
+        data.setdefault('directoryIssues',{}).update(new.get('directoryIssues',{}))
+    assert set(data['directoryIssues'])<={url for _,url in data['directories']}
     assert len(set(data['schools']))==len(data['schools']) and set(data['schools'])<=data['org'].keys()
     for label,link in data['directories']:
         u=urlsplit(link)
@@ -41,6 +43,8 @@ def validate(data):
         date.fromisoformat(row['checked'])
         for tag in ('corporate','isSchool','announced','alsoDomestic'):
             assert isinstance(row.get(tag,False),bool),row['id']
+        if 'earlyClose' in row: assert row['earlyClose'].strip() and row['rounds'],row['id']
+        if 'sourceNotice' in row: assert row['sourceNotice'].strip() and row.get('evidenceLabel') and row.get('evidence'),row['id']
         if 'businessEntry' in row:
             assert row['businessEntry'] in BUSINESS_ENTRY,row['id']
         if row.get('announced'): assert row['rounds'] and not row['rounds'][0][0],row['id']
@@ -129,20 +133,24 @@ def initial_page(data,html):
         requirement=f'<strong class="entry">{e(entry)}</strong>' if entry else ''
         nat=g['nat'] if g['nat']!='ไม่ระบุ' else 'ไม่ระบุสัญชาติ'
         key=g['org']
+        url=g['evidence'] if g.get('sourceNotice') else g['link']
+        notice='<small>ประกาศขัดข้อง · เปิดเว็บไซต์หน่วยงาน</small>' if g.get('sourceNotice') else ''
+        early=f'<small class="urgent">{e(g["earlyClose"])}</small>' if g.get('earlyClose') else ''
+        stage=f'<small class="stage">{e(g["dueFor"])}</small>' if g.get('dueFor') else ''
         badge=(f'<span class="badge hasLogo" aria-hidden="true" data-org="{key}"></span>'
                if key in data['logoOrgs'] else
                f'<span class="badge" aria-hidden="true" data-org="{key}" style="color:{org[4]}">{e(org[3])}</span>')
         return (f'<tr class="{g.get("kind","")}"><td><div class="grant">{badge}'
-                f'<div><a class="title" target="_blank" rel="noopener noreferrer" href="{e(g["link"])}">{e(g["name"])}</a>'
+                f'<div><a class="title" target="_blank" rel="noopener noreferrer" href="{e(url)}">{e(g["name"])}</a>{notice}'
                 f'<div class="meta">{e(place)}{e(org[0])} · {e(sector)}{year}</div></div></div></td>'
                 f'<td><span class="tag" data-type="{e(category)}">{e(category)}</span>{subtype}</td>'
                 f'<td>{requirement}{e(g["forWhom"])}<small>{e(nat)}</small></td>'
                 f'<td><span class="amt">{e(money)}</span><small>{e(g["aid"])}</small></td>'
-                f'<td>{date_text}<small>{clock}</small></td><td></td></tr>')
+                f'<td>{date_text}<small>{clock}</small>{early}{stage}</td><td></td></tr>')
     preview=''.join(static_row(*g) for g in sorted(active,key=lambda x:(x[0],x[1] or '23:59'))[:10])
     return (html.replace('<tbody id="body"></tbody>','<tbody id="body">'+preview+'</tbody>')
             .replace('id="result" role="status"></h2>',f'id="result" role="status">พบ <strong>{len(active)}</strong> รายการ</h2>')
-            .replace('id="stamp"></span>','id="stamp">ตรวจข้อมูล '+short(stamp)+'</span>'))
+            .replace('id="stamp"></span>','id="stamp">อัปเดตรายการล่าสุด '+short(stamp)+'</span>'))
 def build():
     data=directory()
     count=validate(data)

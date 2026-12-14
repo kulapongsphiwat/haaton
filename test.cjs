@@ -12,6 +12,19 @@ const events={};const document={getElementById:el,querySelector:el,querySelector
 const localStorage={getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)};
 const app=vm.createContext({document,window:{scrollTo(){}},localStorage,sessionStorage,setInterval(){},setTimeout(){},clearTimeout(){},console});
 const run=command=>vm.runInContext(command,app);
+// Policy headings and content come from the same static articles used without scripts.
+const policySections=Array.from(html.matchAll(/<article class="policy" id="([a-z]+)">\s*<h2>([^<]+)<\/h2>\s*(<div class="policyText">[\s\S]*?<\/div>)\s*<\/article>/g));
+assert.equal(policySections.length,4);
+for(const [,key,title,outerHTML] of policySections){
+ assert(html.includes('href="#'+key+'" data-policy="'+key+'"'));
+ el(key).querySelector=sel=>sel==='h2'?{textContent:title}:sel==='.policyText'?{outerHTML}:null;
+}
+assert(html.includes('Made by <strong>Wirisr Kulapongsphiwat</strong>'));
+assert(html.includes('href="mailto:me@wirisr.com"'));
+assert(html.includes('All rights reserved.'));
+assert(html.includes('เพื่อประโยชน์สาธารณะ'));
+assert(html.includes('__cf_bm')&&html.includes('localStorage')&&html.includes('sessionStorage'));
+for(const link of html.matchAll(/<a [^>]*target="_blank"[^>]*>/g))assert(link[0].includes('rel="noopener noreferrer"'));
 run(js);
 run("now='2026-12-12T11:30';refresh()");
 const fire=(dataset)=>events.click({target:{closest:s=>s==='button,a'?{dataset}:null},preventDefault(){}});
@@ -70,7 +83,7 @@ check("save(matching()[0].id);matching().length",0);
 check("selectView('all');save(rows[0].id);$('saved').onclick();matching().length",1);
 assert.match(data.get('hatun:v1'),/nia-mandatory-70/);
 check("save(rows[0].id);matching().length",0);
-run("selectView('all');rows.forEach(g=>{details(g);if(!$('content').innerHTML.includes(esc(g.link)))throw Error(g.id);if(/undefined|NaN|ปี null/.test(row(g)+$('content').innerHTML))throw Error(g.id+' bad display')});more();agencies();about()");
+run("selectView('all');rows.forEach(g=>{details(g);if(!$('content').innerHTML.includes(esc(g.sourceNotice?g.evidence:g.link)))throw Error(g.id);if(/undefined|NaN|ปี null/.test(row(g)+$('content').innerHTML))throw Error(g.id+' bad display')});more();agencies();showPolicy('about')");
 check("now='2026-12-17T11:59';period(rows[1]).state",'เปิดรับ');
 check("now='2026-12-17T12:00';period(rows[1]).state",'ปิดรับแล้ว');
 check("now='2026-12-15T23:59';period(rows[0]).state",'เปิดรับ');
@@ -303,6 +316,42 @@ assert(el('body').innerHTML.includes(badgeFor('tsu')));
 fire({detail:'tsu-sinplong-69'});assert(el('content').innerHTML.includes(badgeFor('tsu')));
 el('dismiss').onclick();fire({do:'orgs'});
 for(const key of Object.keys(logos))assert(el('agencyList').innerHTML.includes(badgeFor(key)),key);
+el('dismiss').onclick();
+// Direct notice links suppress the welcome prompt. Dismissal restores the filtered URL.
+run("window.location.hash='#privacy';enterView(true)");
+assert(el('modal').open&&!el('chooser').open);
+assert.match(el('content').innerHTML,/__cf_bm/);
+el('dismiss').onclick();el('modal').onclose();
+check('window.location.hash','#home');
+run("selectView('abroad');filters.country='ญี่ปุ่น';refresh()");
+const shareLink=app.window.location.hash;
+for(const [,key,title,content] of policySections){
+ fire({policy:key});assert.equal(el('modal').open,true);
+ assert.equal(el('dialogTitle').textContent,title);assert.equal(el('content').innerHTML,content);
+ assert.equal(app.window.location.hash,'#'+key);
+ el('dismiss').onclick();el('modal').onclose();
+ assert.equal(app.window.location.hash,shareLink);
+}
+check("selectView('schools');filters.status",'เปิดรับ');
+events.change({target:{dataset:{key:'level'},value:'ว',closest(){return null}}});
+check("filters.level",'ว');
+run("now='2026-12-14T09:00';selectView('all')");
+assert.match(run("row(rows.find(g=>g.id==='eef-voc-70-rmutl'))"),/อาจปิดก่อนกำหนด/);
+assert.match(run("row(rows.find(g=>g.id==='tisco-70-main'))"),/สถานศึกษาส่งถึงมูลนิธิ/);
+assert.match(run("deadline({days:14,state:'เปิดรับ'})"),/urgent/);
+assert.doesNotMatch(run("deadline({days:15,state:'เปิดรับ'})"),/urgent/);
+fire({detail:'tsu-sinplong-69'});
+assert.match(decodeURIComponent(el('content').innerHTML),/mailto:me@wirisr.com\?subject=หาทุน — แจ้งแก้ไข ทุนสิน-ปล้อง/);
+el('dismiss').onclick();
+const metadata=JSON.parse(catalog);
+for(const g of metadata.rows.filter(g=>g.sourceNotice)){
+ fire({detail:g.id});assert(el('content').innerHTML.includes(g.sourceNotice));
+ assert(!el('content').innerHTML.includes('href="'+g.link+'"'));el('dismiss').onclick();
+}
+el('portalQuery').value='';fire({do:'portals'});
+for(const [url,reason] of Object.entries(metadata.directoryIssues)){
+ assert(el('portalList').innerHTML.includes(reason));assert(!el('portalList').innerHTML.includes(url));
+}
 el('dismiss').onclick();
 const ids=Array.from(html.matchAll(/\sid="([^"]+)"/g),x=>x[1]);
 assert.equal(ids.length,new Set(ids).size);
